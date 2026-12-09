@@ -13,14 +13,16 @@ model Bird {
   scientificName      String   @unique
   numberOfOccurrences Int
 
-  answers Answer[]
+  answers     Answer[]
+  gameAnswers GameQuestion[] @relation("MatchedBird")
 }
 
 model Question {
   questionID     String   @id @default(cuid())
   questionString String
 
-  answers Answer[]
+  answers       Answer[]
+  gameQuestions GameQuestion[]
 }
 
 model Answer {
@@ -33,4 +35,39 @@ model Answer {
 
   @@id([questionID, birdID])
   @@index([birdID])
+}
+
+model GameSession {
+  gameID               String   @id @default(cuid())
+  startedAt            DateTime @default(now())
+  completedAt          DateTime?
+  currentQuestionIndex Int      @default(0)
+  status               String   @default("IN_PROGRESS")
+
+  questions GameQuestion[]
+}
+
+model GameQuestion {
+  gameID     String
+  position   Int
+  questionID String
+
+  startedAt  DateTime?
+  deadlineAt DateTime?
+  submittedAt DateTime?
+
+  submittedAnswer String?
+  matchedBirdID   String?
+  rarityTier      Int?
+  pointsEarned    Int @default(0)
+
+  game GameSession @relation(fields: [gameID], references: [gameID], onDelete: Cascade)
+
+  question Question @relation(fields: [questionID], references: [questionID])
+
+  matchedBird Bird? @relation("MatchedBird", fields: [matchedBirdID], references: [birdID])
+
+  @@id([gameID, position])
+  @@unique([gameID, questionID])
+  @@index([questionID])
 }
