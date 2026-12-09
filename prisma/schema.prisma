@@ -15,6 +15,7 @@ model Bird {
 
   answers     Answer[]
   gameAnswers GameQuestion[] @relation("MatchedBird")
+  aliases     BirdAlias[]
 }
 
 model Question {
@@ -73,4 +74,15 @@ model GameQuestion {
   @@id([gameID, position])
   @@unique([gameID, questionID])
   @@index([questionID])
+}
+
+model BirdAlias {
+  aliasID String @id @default(cuid())
+  name    String
+  birdID  String
+
+  bird Bird @relation(fields: [birdID], references: [birdID], onDelete: Cascade)
+
+  @@unique([birdID, name])
+  @@index([name])
 }

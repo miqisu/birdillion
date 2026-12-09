@@ -13,6 +13,13 @@ interface Feedback {
     pointsEarned: number;
 }
 
+interface Suggestion {
+    birdID: string;
+    commonName: string;
+    originalAnswer: string;
+    matchType: "ALIAS" | "FUZZY";
+}
+
 export default function PlayPage() {
     const router = useRouter();
 
@@ -25,14 +32,17 @@ export default function PlayPage() {
     const [secondsLeft, setSecondsLeft] = useState(TIME_LIMIT);
     const [feedback, setFeedback] = useState<Feedback | null>(null);
 
+    const [pendingSuggestion, setPendingSuggestion] =
+        useState<Suggestion | null>(null);
+
     const [attemptError, setAttemptError] = useState("");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-    // Prevent multiple simultaneous submissions.
+    // Prevent simultaneous submissions.
     const submittedRef = useRef(false);
 
-    // Read the initial game information from the URL.
+    // Read initial game information from the URL.
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
 
@@ -50,65 +60,82 @@ export default function PlayPage() {
         setDeadlineAt(deadline);
     }, []);
 
-    // Submit an answer to the backend.
-    const submitAnswer = useCallback(async (submittedAnswer: string) => {
-        if (!gameID || submittedRef.current || feedback) return;
+    // Submit an answer, optionally confirming a suggestion.
+    const submitAnswer = useCallback(
+        async (submittedAnswer: string, confirmBirdID?: string) => {
+            if (!gameID || submittedRef.current || feedback) return;
 
-        submittedRef.current = true;
-        setLoading(true);
-        setError("");
+            submittedRef.current = true;
+            setLoading(true);
+            setError("");
 
-        try {
-            const response = await fetch("/api/game/answer", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    gameID,
-                    position,
-                    answer: submittedAnswer,
-                }),
-            });
+            try {
+                const response = await fetch("/api/game/answer", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        gameID,
+                        position,
+                        answer: submittedAnswer,
+                        ...(confirmBirdID
+                            ? { confirmBirdID }
+                            : {}),
+                    }),
+                });
 
-            const data = await response.json();
+                const data = await response.json();
 
-            if (!response.ok) {
-                throw new Error(data.error || "Failed to submit answer.");
-            }
+                if (!response.ok) {
+                    throw new Error(
+                        data.error || "Failed to submit answer."
+                    );
+                }
 
-            // Incorrect answer: keep the question open.
-            if (!data.questionEnded) {
-                setAttemptError("Incorrect! Try another bird.");
-                setAnswer("");
+                // Alias or fuzzy match: ask the player to confirm.
+                if (data.requiresConfirmation) {
+                    setPendingSuggestion(data.suggestion);
+                    setAttemptError("");
+                    submittedRef.current = false;
+                    return;
+                }
 
-                // Allow another submission.
+                // Incorrect answer: keep the question open.
+                if (!data.questionEnded) {
+                    setPendingSuggestion(null);
+                    setAttemptError("Incorrect! Try another bird.");
+                    setAnswer("");
+
+                    submittedRef.current = false;
+                    return;
+                }
+
+                // Correct answer or timeout: finish the question.
+                setPendingSuggestion(null);
+                setAttemptError("");
+
+                setFeedback({
+                    isCorrect: data.isCorrect,
+                    timedOut: data.timedOut,
+                    rarityTier: data.rarityTier ?? null,
+                    pointsEarned: data.pointsEarned ?? 0,
+                });
+
+            } catch (err) {
                 submittedRef.current = false;
-                return;
+
+                setError(
+                    err instanceof Error
+                        ? err.message
+                        : "Something went wrong."
+                );
+            } finally {
+                setLoading(false);
             }
-
-            // Correct answer or timeout: finish the question.
-            setAttemptError("");
-
-            setFeedback({
-                isCorrect: data.isCorrect,
-                timedOut: data.timedOut,
-                rarityTier: data.rarityTier,
-                pointsEarned: data.pointsEarned,
-            });
-
-        } catch (err) {
-            submittedRef.current = false;
-
-            setError(
-                err instanceof Error
-                    ? err.message
-                    : "Something went wrong."
-            );
-        } finally {
-            setLoading(false);
-        }
-    }, [gameID, position, feedback]);
+        },
+        [gameID, position, feedback]
+    );
 
     // Countdown based on the server-provided deadline.
     useEffect(() => {
@@ -153,7 +180,9 @@ export default function PlayPage() {
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.error || "Failed to advance game.");
+                throw new Error(
+                    data.error || "Failed to advance game."
+                );
             }
 
             if (data.completed) {
@@ -169,6 +198,7 @@ export default function PlayPage() {
 
             setAnswer("");
             setFeedback(null);
+            setPendingSuggestion(null);
             setAttemptError("");
             setSecondsLeft(TIME_LIMIT);
 
@@ -194,7 +224,32 @@ export default function PlayPage() {
         }
 
         setAttemptError("");
-        submitAnswer(answer);
+        setError("");
+
+        // If a suggestion is pending, the second submission confirms it.
+        if (pendingSuggestion) {
+            submitAnswer(
+                pendingSuggestion.originalAnswer,
+                pendingSuggestion.birdID
+            );
+        } else {
+            submitAnswer(answer);
+        }
+    }
+
+    // Editing the answer cancels any previous suggestion.
+    function handleAnswerChange(value: string) {
+        setAnswer(value);
+
+        if (
+            pendingSuggestion &&
+            value !== pendingSuggestion.originalAnswer
+        ) {
+            setPendingSuggestion(null);
+        }
+
+        setAttemptError("");
+        setError("");
     }
 
     if (!gameID || !question) {
@@ -236,9 +291,11 @@ export default function PlayPage() {
                         TIME REMAINING
                     </p>
 
-                    <p className={`text-5xl font-bold tabular-nums ${
-                        secondsLeft <= 5 ? "text-red-500" : ""
-                    }`}>
+                    <p
+                        className={`text-5xl font-bold tabular-nums ${
+                            secondsLeft <= 5 ? "text-red-500" : ""
+                        }`}
+                    >
                         {secondsLeft}s
                     </p>
                 </div>
@@ -256,7 +313,9 @@ export default function PlayPage() {
                         <input
                             type="text"
                             value={answer}
-                            onChange={(e) => setAnswer(e.target.value)}
+                            onChange={(e) =>
+                                handleAnswerChange(e.target.value)
+                            }
                             disabled={loading}
                             placeholder="Enter a bird species..."
                             autoComplete="off"
@@ -264,12 +323,41 @@ export default function PlayPage() {
                             className="w-full rounded-xl border border-gray-300 p-4 text-lg outline-none focus:border-black"
                         />
 
+                        {/* Suggestion confirmation */}
+                        {pendingSuggestion && (
+                            <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-center">
+                                <p className="text-sm text-amber-800 mb-2">
+                                    Did you mean?
+                                </p>
+
+                                <p className="text-lg font-semibold text-gray-900">
+                                    {pendingSuggestion.originalAnswer}
+                                    {" → "}
+                                    {pendingSuggestion.commonName}?
+                                </p>
+
+                                <p className="mt-2 text-sm text-gray-600">
+                                    {pendingSuggestion.matchType === "ALIAS"
+                                        ? "This is an alternative name for this bird."
+                                        : "We think this might be a spelling mistake."}
+                                </p>
+
+                                <p className="mt-3 text-sm font-medium text-amber-800">
+                                    Press Submit again to confirm, or edit your answer.
+                                </p>
+                            </div>
+                        )}
+
                         <button
                             type="submit"
                             disabled={loading || !answer.trim()}
                             className="w-full mt-4 rounded-xl bg-black p-4 font-semibold text-white hover:bg-gray-800 disabled:opacity-50"
                         >
-                            {loading ? "Submitting..." : "Submit Answer"}
+                            {loading
+                                ? "Checking..."
+                                : pendingSuggestion
+                                    ? "Confirm Answer"
+                                    : "Submit Answer"}
                         </button>
 
                         {/* Incorrect attempt feedback */}
@@ -296,7 +384,10 @@ export default function PlayPage() {
 
                         {feedback.isCorrect && (
                             <div className="mt-4 space-y-2">
-                                <p>Rarity Tier: {feedback.rarityTier}</p>
+                                <p>
+                                    Rarity Tier: {feedback.rarityTier}
+                                </p>
+
                                 <p className="text-2xl font-bold">
                                     +{feedback.pointsEarned} points
                                 </p>
