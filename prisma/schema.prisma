@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -10,4 +5,32 @@ generator client {
 
 datasource db {
   provider = "sqlite"
+}
+
+model Bird {
+  birdID              String   @id @default(cuid())
+  commonName          String
+  scientificName      String   @unique
+  numberOfOccurrences Int
+
+  answers Answer[]
+}
+
+model Question {
+  questionID     String   @id @default(cuid())
+  questionString String
+
+  answers Answer[]
+}
+
+model Answer {
+  questionID String
+  birdID     String
+  rarityTier Int
+
+  question Question @relation(fields: [questionID], references: [questionID], onDelete: Cascade)
+  bird     Bird     @relation(fields: [birdID], references: [birdID], onDelete: Cascade)
+
+  @@id([questionID, birdID])
+  @@index([birdID])
 }
