@@ -86,6 +86,7 @@ export async function POST() {
             },
             totalQuestions: QUESTIONS_PER_GAME,
             timeLimit: TIME_LIMIT_SECONDS,
+            deadlineAt: deadline.toISOString(),
         });
 
     } catch (error) {

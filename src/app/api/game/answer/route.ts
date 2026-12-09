@@ -1,7 +1,8 @@
 // Accept a game ID, the user answer, and the question position
 // Matches user answer against the accepted answers, then calculate score
 
-import { NextResponse } from "next/server";
+
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 const TIER_POINTS: Record<number, number> = {
@@ -13,35 +14,37 @@ const TIER_POINTS: Record<number, number> = {
 };
 
 function normaliseAnswer(answer: string): string {
-    return answer.trim().toLowerCase().replace(/\s+/g, " ");
+    return answer
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
     try {
         const body = await request.json();
 
         const { gameID, position, answer } = body;
 
-        // Validate request data.
+        // Validate request
         if (
             typeof gameID !== "string" ||
             typeof position !== "number" ||
             !Number.isInteger(position) ||
-            position < 0 ||
-            typeof answer !== "string" ||
-            answer.length > 100
+            typeof answer !== "string"
         ) {
             return NextResponse.json(
-                { error: "Invalid request data." },
+                { error: "Invalid request." },
                 { status: 400 }
             );
         }
 
-        // Find the requested question in this game session
-        const gameQuestion = await prisma.gameQuestion.findFirst({
+        const gameQuestion = await prisma.gameQuestion.findUnique({
             where: {
-                gameID,
-                position,
+                gameID_position: {
+                    gameID,
+                    position,
+                },
             },
             include: {
                 game: true,
@@ -50,133 +53,182 @@ export async function POST(request: Request) {
 
         if (!gameQuestion) {
             return NextResponse.json(
-                { error: "Game question not found." },
+                { error: "Question not found." },
                 { status: 404 }
             );
         }
 
-        // Check that the game is still active
+        // Check game status
         if (gameQuestion.game.status !== "IN_PROGRESS") {
             return NextResponse.json(
-                { error: "This game is no longer active." },
-                { status: 409 }
+                { error: "This game is no longer in progress." },
+                { status: 400 }
             );
         }
 
-        // Only the current question can receive an answer
+        // Only allow answers for the current question
         if (gameQuestion.game.currentQuestionIndex !== position) {
             return NextResponse.json(
                 { error: "This is not the current question." },
-                { status: 409 }
+                { status: 400 }
             );
         }
 
-        // Only one attempt per question
+        // Question has already ended
         if (gameQuestion.submittedAt !== null) {
             return NextResponse.json(
-                { error: "An answer has already been submitted." },
-                { status: 409 }
+                { error: "This question has already ended." },
+                { status: 400 }
             );
         }
 
         if (!gameQuestion.deadlineAt) {
             return NextResponse.json(
-                { error: "The question timer has not started." },
-                { status: 409 }
-            );
-        }
-
-        const now = new Date();
-        const timedOut = now >= gameQuestion.deadlineAt;
-        const submittedAnswer = answer.trim();
-
-        // An empty answer is only allowed when time has expired
-        if (!timedOut && submittedAnswer.length === 0) {
-            return NextResponse.json(
-                { error: "Please enter an answer." },
+                { error: "Question timer has not started." },
                 { status: 400 }
             );
         }
 
-        let matchedBird: {
-            birdID: string;
-            rarityTier: number;
-        } | null = null;
+        const now = new Date();
+        const isExpired = now >= gameQuestion.deadlineAt;
+        const trimmedAnswer = answer.trim();
 
-        if (!timedOut) {
-            // Retrieve accepted answers for this question
-            const acceptedAnswers = await prisma.answer.findMany({
+        // If the deadline has passed, end the question.
+        // Do not overwrite the last incorrect answer with an empty timeout request.
+        if (isExpired) {
+            const result = await prisma.gameQuestion.updateMany({
                 where: {
-                    questionID: gameQuestion.questionID,
+                    gameID,
+                    position,
+                    submittedAt: null,
+                    deadlineAt: { lte: now },
                 },
-                select: {
-                    rarityTier: true,
-                    bird: {
-                        select: {
-                            birdID: true,
-                            commonName: true,
-                            scientificName: true,
-                        },
-                    },
+                data: {
+                    submittedAt: now,
+                    timedOut: true,
+                    pointsEarned: 0,
                 },
             });
 
-            const normalisedInput = normaliseAnswer(submittedAnswer);
-
-            // Match against common or scientific name
-            const match = acceptedAnswers.find(({ bird }) =>
-                normaliseAnswer(bird.commonName) === normalisedInput ||
-                normaliseAnswer(bird.scientificName) === normalisedInput
-            );
-
-            if (match) {
-                matchedBird = {
-                    birdID: match.bird.birdID,
-                    rarityTier: match.rarityTier,
-                };
+            if (result.count === 0) {
+                return NextResponse.json(
+                    { error: "This question has already ended." },
+                    { status: 409 }
+                );
             }
+
+            return NextResponse.json({
+                submitted: true,
+                questionEnded: true,
+                timedOut: true,
+                isCorrect: false,
+                rarityTier: null,
+                pointsEarned: 0,
+            });
         }
 
-        const pointsEarned = matchedBird
-            ? TIER_POINTS[matchedBird.rarityTier] ?? 0
-            : 0;
+        // An empty answer is only valid when the timer expires.
+        if (!trimmedAnswer) {
+            return NextResponse.json(
+                { error: "Please enter a bird name." },
+                { status: 400 }
+            );
+        }
 
-        // Conditional update prevents two simultaneous submissions
-        const updateResult = await prisma.gameQuestion.updateMany({
+        // Find accepted answers for this question.
+        const acceptedAnswers = await prisma.answer.findMany({
+            where: {
+                questionID: gameQuestion.questionID,
+            },
+            include: {
+                bird: true,
+            },
+        });
+
+        const normalisedInput = normaliseAnswer(trimmedAnswer);
+
+        const matchedAnswer = acceptedAnswers.find((accepted) => {
+            return (
+                normaliseAnswer(accepted.bird.commonName) === normalisedInput ||
+                normaliseAnswer(accepted.bird.scientificName) === normalisedInput
+            );
+        });
+
+        // Incorrect answer: save it, increment attempts, but keep the
+        // question open so the player can try again.
+        if (!matchedAnswer) {
+            const result = await prisma.gameQuestion.updateMany({
+                where: {
+                    gameID,
+                    position,
+                    submittedAt: null,
+                    deadlineAt: { gt: now },
+                },
+                data: {
+                    submittedAnswer: trimmedAnswer,
+                    attemptCount: { increment: 1 },
+                },
+            });
+
+            if (result.count === 0) {
+                return NextResponse.json(
+                    { error: "The question has already ended or timed out." },
+                    { status: 409 }
+                );
+            }
+
+            return NextResponse.json({
+                submitted: true,
+                questionEnded: false,
+                timedOut: false,
+                isCorrect: false,
+                rarityTier: null,
+                pointsEarned: 0,
+            });
+        }
+
+        // Correct answer: finish the question and award points.
+        const rarityTier = matchedAnswer.rarityTier;
+        const pointsEarned = TIER_POINTS[rarityTier] ?? 0;
+
+        const result = await prisma.gameQuestion.updateMany({
             where: {
                 gameID,
                 position,
                 submittedAt: null,
+                deadlineAt: { gt: now },
             },
             data: {
-                submittedAt: now,
-                submittedAnswer: timedOut ? null : submittedAnswer,
-                matchedBirdID: matchedBird?.birdID ?? null,
-                rarityTier: matchedBird?.rarityTier ?? null,
+                submittedAnswer: trimmedAnswer,
+                matchedBirdID: matchedAnswer.birdID,
+                rarityTier,
                 pointsEarned,
+                submittedAt: now,
+                attemptCount: { increment: 1 },
+                timedOut: false,
             },
         });
 
-        if (updateResult.count !== 1) {
+        if (result.count === 0) {
             return NextResponse.json(
-                { error: "An answer has already been submitted." },
+                { error: "The question has already ended or timed out." },
                 { status: 409 }
             );
         }
 
         return NextResponse.json({
             submitted: true,
-            timedOut,
-            isCorrect: matchedBird !== null,
-            rarityTier: matchedBird?.rarityTier ?? null,
+            questionEnded: true,
+            timedOut: false,
+            isCorrect: true,
+            rarityTier,
             pointsEarned,
         });
-
     } catch (error) {
         console.error("Error submitting answer:", error);
 
         return NextResponse.json(
-            { error: "Failed to submit answer." },
+            { error: "An unexpected error occurred." },
             { status: 500 }
         );
     }

@@ -61,6 +61,9 @@ model GameQuestion {
   rarityTier      Int?
   pointsEarned    Int @default(0)
 
+  attemptCount Int     @default(0)
+  timedOut     Boolean @default(false)
+
   game GameSession @relation(fields: [gameID], references: [gameID], onDelete: Cascade)
 
   question Question @relation(fields: [questionID], references: [questionID])

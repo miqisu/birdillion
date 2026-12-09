@@ -155,6 +155,7 @@ export async function POST(request: Request) {
             },
             totalQuestions: TOTAL_QUESTIONS,
             timeLimit: TIME_LIMIT_SECONDS,
+            deadlineAt: deadline.toISOString(),
         });
 
     } catch (error) {

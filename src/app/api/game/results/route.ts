@@ -59,10 +59,7 @@ export async function GET(request: Request) {
             matchedBird: question.matchedBird,
             rarityTier: question.rarityTier,
             pointsEarned: question.pointsEarned,
-            timedOut:
-                question.submittedAt !== null &&
-                question.submittedAnswer === null &&
-                question.matchedBirdID === null,
+            timedOut: question.timedOut
         }));
 
         const totalScore = results.reduce(
