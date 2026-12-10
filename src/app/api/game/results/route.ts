@@ -2,8 +2,11 @@
 
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { connection } from "next/server";
 
 export async function GET(request: Request) {
+    await connection();
+
     try {
         const { searchParams } = new URL(request.url);
         const gameID = searchParams.get("gameID");

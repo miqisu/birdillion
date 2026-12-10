@@ -47,6 +47,8 @@ next-env.d.ts
 *.db
 *.sqlite
 *.sqlite3
+*.db-wal
+*.db-shm
 
 # prisma
 /prisma/*.db
