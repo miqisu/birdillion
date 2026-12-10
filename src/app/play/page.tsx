@@ -1,5 +1,6 @@
 "use client";
 
+import GameScene from "@/components/game/GameScene";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -261,165 +262,249 @@ export default function PlayPage() {
     }
 
     return (
-        <main className="min-h-screen flex flex-col items-center justify-center p-6">
-            <div className="w-full max-w-xl">
+        <main className="relative isolate min-h-dvh overflow-hidden text-slate-800">
 
-                {/* Header */}
-                <header className="flex justify-between items-center mb-8">
-                    <h1 className="text-2xl font-bold">
-                        Birdillion
-                    </h1>
+            {/* Full-screen animated background */}
+            <GameScene
+                isFlying={feedback?.isCorrect ?? false}
+                rarityTier={feedback?.rarityTier ?? null}
+            />
 
-                    <span className="text-gray-500">
-                        Question {position + 1} / {TOTAL_QUESTIONS}
-                    </span>
+            {/* Foreground game interface */}
+            <div className="relative z-10 flex min-h-dvh flex-col justify-between p-4 sm:p-6 pointer-events-none">
+
+                {/* ======================================
+                    TOP HUD
+                ====================================== */}
+
+                <header className="grid grid-cols-3 items-start gap-2 sm:gap-4">
+
+                    {/* Logo */}
+                    <div className="justify-self-start rounded-2xl bg-white/75 px-4 py-3 shadow-sm backdrop-blur-md">
+                        <h1 className="text-lg sm:text-2xl font-bold">
+                            Birdillion
+                        </h1>
+                    </div>
+
+                    {/* Timer */}
+                    <div className="justify-self-center rounded-2xl bg-white/75 px-5 py-3 text-center shadow-sm backdrop-blur-md">
+
+                        <p className="hidden sm:block text-xs font-semibold tracking-wider text-slate-500">
+                            TIME REMAINING
+                        </p>
+
+                        <p
+                            className={`text-3xl sm:text-4xl font-bold tabular-nums ${
+                                secondsLeft <= 5 && !feedback
+                                    ? "text-red-500"
+                                    : "text-slate-800"
+                            }`}
+                        >
+                            {secondsLeft}s
+                        </p>
+
+                    </div>
+
+                    {/* Question progress */}
+                    <div className="justify-self-end rounded-2xl bg-white/75 px-4 py-3 shadow-sm backdrop-blur-md">
+
+                        <p className="text-xs sm:text-sm font-semibold text-center">
+                            Question {position + 1} / {TOTAL_QUESTIONS}
+                        </p>
+
+                        <div className="mt-2 flex gap-1">
+                            {Array.from(
+                                { length: TOTAL_QUESTIONS },
+                                (_, index) => (
+                                    <div
+                                        key={index}
+                                        className={`h-1.5 w-2 sm:w-4 rounded-full transition-colors ${
+                                            index <= position
+                                                ? "bg-slate-700"
+                                                : "bg-slate-300"
+                                        }`}
+                                    />
+                                )
+                            )}
+                        </div>
+
+                    </div>
+
                 </header>
 
-                {/* Progress bar */}
-                <div className="w-full h-2 bg-gray-200 rounded-full mb-10 overflow-hidden">
-                    <div
-                        className="h-full bg-black transition-all"
-                        style={{
-                            width: `${((position + 1) / TOTAL_QUESTIONS) * 100}%`,
-                        }}
-                    />
-                </div>
+                {/* ======================================
+                    BOTTOM GAME PANEL
+                ====================================== */}
 
-                {/* Timer */}
-                <div className="text-center mb-8">
-                    <p className="text-sm text-gray-500 mb-2">
-                        TIME REMAINING
-                    </p>
+                <section className="pointer-events-auto mx-auto mt-32 w-full max-w-5xl rounded-3xl border border-white/40 bg-white/75 p-5 shadow-lg backdrop-blur-md sm:p-6">
 
-                    <p
-                        className={`text-5xl font-bold tabular-nums ${
-                            secondsLeft <= 5 ? "text-red-500" : ""
-                        }`}
-                    >
-                        {secondsLeft}s
-                    </p>
-                </div>
+                    <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-2 md:gap-8">
 
-                {/* Question */}
-                <section className="text-center mb-10">
-                    <h2 className="text-2xl sm:text-3xl font-semibold">
-                        {question}
-                    </h2>
+                        {/* Question */}
+                        <div>
+                            <p className="mb-2 text-xs font-semibold tracking-widest text-slate-500">
+                                QUESTION {position + 1}
+                            </p>
+
+                            <h2 className="text-xl font-bold leading-snug sm:text-2xl">
+                                {question}
+                            </h2>
+                        </div>
+
+                        {/* Answer form */}
+                        {!feedback && (
+                            <form onSubmit={handleSubmit}>
+
+                                <div className="flex gap-2">
+
+                                    <input
+                                        type="text"
+                                        value={answer}
+                                        onChange={(e) =>
+                                            handleAnswerChange(e.target.value)
+                                        }
+                                        disabled={loading}
+                                        placeholder="Enter a bird species..."
+                                        autoComplete="off"
+                                        maxLength={100}
+                                        className="min-w-0 flex-1 rounded-xl border border-white/70 bg-white/90 px-4 py-3 text-base outline-none transition focus:border-slate-500"
+                                    />
+
+                                    <button
+                                        type="submit"
+                                        disabled={loading || !answer.trim()}
+                                        className="rounded-xl bg-slate-800 px-5 py-3 font-semibold text-white transition hover:bg-slate-700 disabled:opacity-50"
+                                    >
+                                        {loading
+                                            ? "Checking..."
+                                            : pendingSuggestion
+                                                ? "Confirm"
+                                                : "Submit"}
+                                    </button>
+
+                                </div>
+
+                                {/* Suggestion confirmation */}
+                                {pendingSuggestion && (
+                                    <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/90 p-3">
+
+                                        <p className="text-xs font-semibold text-amber-800">
+                                            DID YOU MEAN?
+                                        </p>
+
+                                        <p className="mt-1 font-semibold">
+                                            {pendingSuggestion.originalAnswer}
+                                            {" → "}
+                                            {pendingSuggestion.commonName}?
+                                        </p>
+
+                                        <p className="mt-1 text-xs text-slate-600">
+                                            {pendingSuggestion.matchType === "ALIAS"
+                                                ? "This is an alternative name for this bird."
+                                                : "We think this might be a spelling mistake."}
+                                        </p>
+
+                                        <p className="mt-2 text-xs text-amber-800">
+                                            Press Enter or Confirm to accept.
+                                        </p>
+
+                                    </div>
+                                )}
+
+                                {/* Incorrect attempt */}
+                                {attemptError && (
+                                    <p className="mt-2 text-sm font-medium text-red-600">
+                                        {attemptError}
+                                    </p>
+                                )}
+
+                            </form>
+                        )}
+
+                        {/* ======================================
+                            FINAL QUESTION FEEDBACK
+                        ====================================== */}
+
+                        {feedback && (
+                            <div>
+
+                                {feedback.isCorrect ? (
+                                    <div className="flex items-center justify-between gap-4">
+
+                                        <div>
+                                            <p className="text-sm font-semibold text-green-700">
+                                                Correct!
+                                            </p>
+
+                                            <p className="text-3xl font-bold">
+                                                +{feedback.pointsEarned}
+                                                <span className="ml-1 text-sm font-medium text-slate-500">
+                                                    pts
+                                                </span>
+                                            </p>
+
+                                            <p className="text-sm text-slate-600">
+                                                Rarity Tier {feedback.rarityTier}
+                                            </p>
+                                        </div>
+
+                                        <button
+                                            onClick={nextQuestion}
+                                            disabled={loading}
+                                            className="rounded-xl bg-slate-800 px-5 py-3 font-semibold text-white transition hover:bg-slate-700 disabled:opacity-50"
+                                        >
+                                            {loading
+                                                ? "Loading..."
+                                                : position === TOTAL_QUESTIONS - 1
+                                                    ? "View Results"
+                                                    : "Next Question"}
+                                        </button>
+
+                                    </div>
+                                ) : (
+                                    <div className="flex items-center justify-between gap-4">
+
+                                        <div>
+                                            <p className="font-bold text-red-600">
+                                                Time&apos;s up!
+                                            </p>
+
+                                            <p className="text-2xl font-bold">
+                                                +0 pts
+                                            </p>
+                                        </div>
+
+                                        <button
+                                            onClick={nextQuestion}
+                                            disabled={loading}
+                                            className="rounded-xl bg-slate-800 px-5 py-3 font-semibold text-white transition hover:bg-slate-700 disabled:opacity-50"
+                                        >
+                                            {loading
+                                                ? "Loading..."
+                                                : position === TOTAL_QUESTIONS - 1
+                                                    ? "View Results"
+                                                    : "Next Question"}
+                                        </button>
+
+                                    </div>
+                                )}
+
+                            </div>
+                        )}
+
+                    </div>
+
+                    {/* General errors */}
+                    {error && (
+                        <p className="mt-3 text-sm font-medium text-red-600">
+                            {error}
+                        </p>
+                    )}
+
                 </section>
 
-                {/* Answer form */}
-                {!feedback && (
-                    <form onSubmit={handleSubmit}>
-                        <input
-                            type="text"
-                            value={answer}
-                            onChange={(e) =>
-                                handleAnswerChange(e.target.value)
-                            }
-                            disabled={loading}
-                            placeholder="Enter a bird species..."
-                            autoComplete="off"
-                            maxLength={100}
-                            className="w-full rounded-xl border border-gray-300 p-4 text-lg outline-none focus:border-black"
-                        />
-
-                        {/* Suggestion confirmation */}
-                        {pendingSuggestion && (
-                            <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-center">
-                                <p className="text-sm text-amber-800 mb-2">
-                                    Did you mean?
-                                </p>
-
-                                <p className="text-lg font-semibold text-gray-900">
-                                    {pendingSuggestion.originalAnswer}
-                                    {" → "}
-                                    {pendingSuggestion.commonName}?
-                                </p>
-
-                                <p className="mt-2 text-sm text-gray-600">
-                                    {pendingSuggestion.matchType === "ALIAS"
-                                        ? "This is an alternative name for this bird."
-                                        : "We think this might be a spelling mistake."}
-                                </p>
-
-                                <p className="mt-3 text-sm font-medium text-amber-800">
-                                    Press Submit again to confirm, or edit your answer.
-                                </p>
-                            </div>
-                        )}
-
-                        <button
-                            type="submit"
-                            disabled={loading || !answer.trim()}
-                            className="w-full mt-4 rounded-xl bg-black p-4 font-semibold text-white hover:bg-gray-800 disabled:opacity-50"
-                        >
-                            {loading
-                                ? "Checking..."
-                                : pendingSuggestion
-                                    ? "Confirm Answer"
-                                    : "Submit Answer"}
-                        </button>
-
-                        {/* Incorrect attempt feedback */}
-                        {attemptError && (
-                            <p className="mt-4 text-center text-red-500">
-                                {attemptError}
-                            </p>
-                        )}
-                    </form>
-                )}
-
-                {/* Final feedback */}
-                {feedback && (
-                    <section className="mt-8 rounded-xl border p-6 text-center">
-                        {feedback.timedOut ? (
-                            <h3 className="text-xl font-bold text-red-500">
-                                Time's up!
-                            </h3>
-                        ) : (
-                            <h3 className="text-xl font-bold text-green-600">
-                                Correct!
-                            </h3>
-                        )}
-
-                        {feedback.isCorrect && (
-                            <div className="mt-4 space-y-2">
-                                <p>
-                                    Rarity Tier: {feedback.rarityTier}
-                                </p>
-
-                                <p className="text-2xl font-bold">
-                                    +{feedback.pointsEarned} points
-                                </p>
-                            </div>
-                        )}
-
-                        {!feedback.isCorrect && (
-                            <p className="mt-3 text-gray-500">
-                                +0 points
-                            </p>
-                        )}
-
-                        <button
-                            onClick={nextQuestion}
-                            disabled={loading}
-                            className="w-full mt-6 rounded-xl bg-black p-4 font-semibold text-white hover:bg-gray-800 disabled:opacity-50"
-                        >
-                            {loading
-                                ? "Loading..."
-                                : position === TOTAL_QUESTIONS - 1
-                                    ? "View Results"
-                                    : "Next Question"}
-                        </button>
-                    </section>
-                )}
-
-                {error && (
-                    <p className="mt-4 text-center text-red-500">
-                        {error}
-                    </p>
-                )}
             </div>
+
         </main>
     );
 }

@@ -1,0 +1,218 @@
+/* Viewport and wrold */
+
+.viewport {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background-color: #c5e7f4;
+
+    user-select: none;
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.world {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+
+    transition:
+        transform var(--camera-duration)
+        cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Background */
+
+.background {
+    position: absolute;
+    object-fit: cover;
+    object-position: center bottom;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Rarity tier markers */
+
+.tierMarker {
+    position: absolute;
+    left: 3%;
+    right: 3%;
+
+    height: 0;
+
+    border-top: 2px dashed rgba(255, 255, 255, 0.5);
+
+    z-index: 1;
+
+    transition: border-color 0.4s ease;
+}
+
+.tierLabel,
+.tierPoints {
+    position: absolute;
+    bottom: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    transition: color 0.4s ease;
+}
+
+.tierLabel {
+    left: 0;
+}
+
+.tierPoints {
+    right: 0;
+}
+
+.activeTier {
+    border-color: #ffcf70;
+    border-top-style: solid;
+}
+
+.activeTier .tierLabel,
+.activeTier .tierPoints {
+    color: #ffcf70;
+}
+
+/* Puffin position */
+
+.puffinPosition {
+    position: absolute;
+
+    transform: translateX(-50%);
+
+    z-index: 2;
+
+    transition:
+        bottom var(--flight-duration)
+        cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.puffinSprite {
+    display: block;
+
+    height: auto;
+    max-width: none;
+
+    pointer-events: none;
+}
+
+/* SITTING PUFFIN ANIMATION */
+
+.sitting {
+    transform-origin: 50% 85%;
+
+    animation:
+        puffinBob var(--puffin-duration)
+        ease-in-out infinite;
+}
+
+@keyframes puffinBob {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform:
+            translateY(calc(var(--puffin-bob) * -0.5))
+            rotate(var(--puffin-rotation));
+    }
+
+    50% {
+        transform:
+            translateY(calc(var(--puffin-bob) * -1))
+            rotate(0deg);
+    }
+
+    75% {
+        transform:
+            translateY(calc(var(--puffin-bob) * -0.5))
+            rotate(calc(var(--puffin-rotation) * -1));
+    }
+}
+
+/* Flying puffin animation */
+
+.flying {
+    transform-origin: center;
+
+    animation: flyingBob 1.2s ease-in-out infinite;
+}
+
+@keyframes flyingBob {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(3deg);
+    }
+}
+
+/* Ocean */
+
+.oceanPosition {
+    position: absolute;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 3;
+
+    pointer-events: none;
+}
+
+.ocean {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    animation:
+        oceanBob var(--ocean-duration)
+        ease-in-out infinite;
+}
+
+@keyframes oceanBob {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(calc(var(--ocean-bob) * -1));
+    }
+}
+
+/* Accessibility / reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .world,
+    .puffinPosition {
+        transition: none;
+    }
+
+    .sitting,
+    .flying,
+    .ocean {
+        animation: none;
+    }
+}
