@@ -17,11 +17,18 @@ const TIER_POINTS: Record<number, number> = {
 // Tested 0.35 but it's too forgiving
 const FUZZY_THRESHOLD = 0.15;
 
+// Maximum difference in similarity scores where observation counts
+// can be used to determine the preferred match
+// e.g. kestrel -> American Kestrel, 
+// as Amercan Kestrel has the most observations out of all "kestrel"s
+const FUZZY_SCORE_TOLERANCE = 0.03;
+
 function normaliseAnswer(answer: string): string {
     return answer
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase()
+        .replace(/['’‘ʼ`´]/g, "")
         .replace(/[^a-z0-9\s]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
@@ -58,8 +65,23 @@ function findMatch(
 ): MatchResult {
     const normalisedInput = normaliseAnswer(input);
 
-    // 1. Exact match against canonical common or scientific names.
-    const canonicalMatch = acceptedAnswers.find(({ bird }) => {
+    if (!normalisedInput) {
+        return null;
+    }
+
+    // Sort by popularity and tie-break
+    const sortedAnswers = [...acceptedAnswers].sort(
+        (a, b) =>
+            b.bird.numberOfOccurrences -
+            a.bird.numberOfOccurrences ||
+            a.bird.scientificName.localeCompare(
+                b.bird.scientificName
+            ) ||
+            a.birdID.localeCompare(b.birdID)
+    );
+
+    // Case 1. Exact match against common or scientific name
+    const canonicalMatch = sortedAnswers.find(({ bird }) => {
         return (
             normaliseAnswer(bird.commonName) === normalisedInput ||
             normaliseAnswer(bird.scientificName) === normalisedInput
@@ -74,8 +96,9 @@ function findMatch(
         };
     }
 
-    // 2. Exact match against an alias.
-    for (const accepted of acceptedAnswers) {
+    // Case 2. Exact match against an alias
+    // Prefer the most observed bird if multiple birds share an alias
+    for (const accepted of sortedAnswers) {
         const aliasMatch = accepted.bird.aliases.some(
             (alias) =>
                 normaliseAnswer(alias.name) === normalisedInput
@@ -90,38 +113,55 @@ function findMatch(
         }
     }
 
-    // 3. Fuzzy match against canonical names, scientific names and aliases.
-    // Avoid fuzzy matching very short answers to reduce false positives.
+    // Avoid partial and fuzzy matching for very short answers
     if (normalisedInput.length < 4) {
         return null;
     }
 
+    // Case 3. Partial match against common names
+    // Match complete words (kestrel -> American Kestrel)
+    const partialMatch = sortedAnswers.find(({ bird }) => {
+        const name = normaliseAnswer(bird.commonName);
+
+        return ` ${name} `.includes(` ${normalisedInput} `);
+    });
+
+    if (partialMatch) {
+        return {
+            type: "FUZZY",
+            birdID: partialMatch.birdID,
+            commonName: partialMatch.bird.commonName,
+        };
+    }
+
+    // Case 4. Fuzzy match against common names, scientific names and aliases
     const candidates: {
         searchName: string;
         birdID: string;
         commonName: string;
+        numberOfOccurrences: number;
     }[] = [];
 
-    for (const accepted of acceptedAnswers) {
+    for (const accepted of sortedAnswers) {
         const { bird } = accepted;
 
-        candidates.push({
-            searchName: bird.commonName,
-            birdID: accepted.birdID,
-            commonName: bird.commonName,
-        });
+        const names = [
+            bird.commonName,
+            bird.scientificName,
+            ...bird.aliases.map((alias) => alias.name),
+        ];
 
-        candidates.push({
-            searchName: bird.scientificName,
-            birdID: accepted.birdID,
-            commonName: bird.commonName,
-        });
+        // Normalise every searchable name and remove duplicates
+        const uniqueNames = new Set(
+            names.map(normaliseAnswer).filter(Boolean)
+        );
 
-        for (const alias of bird.aliases) {
+        for (const name of uniqueNames) {
             candidates.push({
-                searchName: alias.name,
+                searchName: name,
                 birdID: accepted.birdID,
                 commonName: bird.commonName,
+                numberOfOccurrences: bird.numberOfOccurrences,
             });
         }
     }
@@ -135,17 +175,39 @@ function findMatch(
         ignoreFieldNorm: true,
     });
 
-    const results = fuse.search(input);
+    // Search using the normalised input
+    const results = fuse.search(normalisedInput);
 
-    if (
-        results.length === 0 ||
-        results[0].score === undefined ||
-        results[0].score > FUZZY_THRESHOLD
-    ) {
+    // Reject matches outside the strict similarity threshold
+    const validResults = results.filter(
+        (result) =>
+            result.score !== undefined &&
+            result.score <= FUZZY_THRESHOLD
+    );
+
+    if (validResults.length === 0) {
         return null;
     }
 
-    const bestMatch = results[0].item;
+    const bestScore = validResults[0].score!;
+
+    // Only consider birds whose similarity scores are
+    // sufficiently close to the best match
+    const closeMatches = validResults.filter(
+        (result) =>
+            result.score! <= bestScore + FUZZY_SCORE_TOLERANCE
+    );
+
+    // Among similarly accurate matches, prefer popular birds
+    closeMatches.sort(
+        (a, b) =>
+            b.item.numberOfOccurrences -
+            a.item.numberOfOccurrences ||
+            a.score! - b.score! ||
+            a.item.birdID.localeCompare(b.item.birdID)
+    );
+
+    const bestMatch = closeMatches[0].item;
 
     return {
         type: "FUZZY",
@@ -223,7 +285,7 @@ export async function POST(request: NextRequest) {
 
         const now = new Date();
 
-        // End the question if its deadline has passed.
+        // End the question if time has run out
         if (now >= gameQuestion.deadlineAt) {
             const result = await prisma.gameQuestion.updateMany({
                 where: {
@@ -265,7 +327,7 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // Load only answers accepted for this question.
+        // Load only answers accepted for this question
         const acceptedAnswers = await prisma.answer.findMany({
             where: {
                 questionID: gameQuestion.questionID,
@@ -281,7 +343,8 @@ export async function POST(request: NextRequest) {
 
         const match = findMatch(trimmedAnswer, acceptedAnswers);
 
-        // No match: record an incorrect attempt and keep the question open.
+        // No match 
+        // Record an incorrect attempt and keep the question open
         if (!match) {
             const submissionTime = new Date();
 
@@ -316,7 +379,8 @@ export async function POST(request: NextRequest) {
             });
         }
 
-        // Alias or fuzzy match: ask the player to confirm.
+        // Alias or fuzzy match
+        // Ask user to confirm
         if (match.type !== "CANONICAL" && !confirmBirdID) {
             const submissionTime = new Date();
 
@@ -356,7 +420,7 @@ export async function POST(request: NextRequest) {
             });
         }
 
-        // If confirming, verify that the submitted suggestion is still valid.
+        // If confirming, verify that the submitted suggestion is still valid
         if (
             confirmBirdID &&
             (
@@ -370,7 +434,7 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // Exact canonical answer, or a valid confirmed suggestion.
+        // Exact answer, or a valid confirmed suggestion
         const acceptedMatch = acceptedAnswers.find(
             (accepted) => accepted.birdID === match.birdID
         );

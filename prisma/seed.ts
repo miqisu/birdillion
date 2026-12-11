@@ -5,6 +5,11 @@ import { parse } from "csv-parse/sync";
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 
+// Rarity tier threshholds
+const COMMON_THRESHOLD = 0.25;
+const UNCOMMON_THRESHOLD = 0.60;
+const RARE_THRESHOLD = 0.90;
+
 const adapter = new PrismaPg({
     connectionString: process.env.POSTGRES_DIRECT_URL!,
 });
@@ -220,11 +225,11 @@ async function importQuestions() {
 
             let rarityTier: number;
 
-            if (percentile <= 0.5) {
+            if (percentile <= COMMON_THRESHOLD) {
                 rarityTier = 1;
-            } else if (percentile <= 0.8) {
+            } else if (percentile <= UNCOMMON_THRESHOLD) {
                 rarityTier = 2;
-            } else if (percentile <= 0.95) {
+            } else if (percentile <= RARE_THRESHOLD) {
                 rarityTier = 3;
             } else {
                 rarityTier = 4;

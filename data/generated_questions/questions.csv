@@ -1,25 +1,25 @@
 questionString
-"Name a bird in the order Accipitriformes (mostly daytime birds of prey)"
-"Name a bird in the order Anseriformes (waterfowl)"
+Name a bird in the order Accipitriformes (mostly daytime birds of prey)
+Name a bird in the order Anseriformes (waterfowl)
 "Name a bird in the order Apodiformes (hummingbirds, swifts, treeswifts)"
 "Name a bird in the order Bucerotiformes (hornbills, scimitarbills, hoopoes, and relatives)"
-"Name a bird in the order Caprimulgiformes (nightjars)"
-"Name a bird in the order Charadriiformes (shorebirds)"
-"Name a bird in the order Columbiformes (doves and pigeons)"
+Name a bird in the order Caprimulgiformes (nightjars)
+Name a bird in the order Charadriiformes (shorebirds)
+Name a bird in the order Columbiformes (doves and pigeons)
 "Name a bird in the order Coraciiformes (kingfishers, bee-eaters, rollers, motmots, and todies)"
 "Name a bird in the order Cuculiformes (cuckoos, roadrunners, malkohas, koels, and allies)"
-"Name a bird in the order Falconiformes (falcons and caracaras)"
-"Name a bird in the order Galliformes (landfowl)"
+Name a bird in the order Falconiformes (falcons and caracaras)
+Name a bird in the order Galliformes (landfowl)
 "Name a bird in the order Gruiformes (cranes, rails, coots, and allies)"
-"Name a bird in the order Passeriformes (passerines)"
-"Name a bird in the order Pelecaniformes (pelicans and relatives)"
-"Name a bird in the order Piciformes (woodpeckers and relatives)"
-"Name a bird in the order Procellariiformes (tube-nosed seabirds)"
-"Name a bird in the order Psittaciformes (parrots)"
-"Name a bird in the order Strigiformes (owls)"
-"Name a bird in the order Suliformes (cormorants and relatives)"
-"Name a bird in the order Tinamiformes (tinamous)"
-"Name a bird in the order Trogoniformes (trogons)"
+Name a bird in the order Passeriformes (passerines)
+Name a bird in the order Pelecaniformes (pelicans and relatives)
+Name a bird in the order Piciformes (woodpeckers and relatives)
+Name a bird in the order Procellariiformes (tube-nosed seabirds)
+Name a bird in the order Psittaciformes (parrots)
+Name a bird in the order Strigiformes (owls)
+Name a bird in the order Suliformes (cormorants and relatives)
+Name a bird in the order Tinamiformes (tinamous)
+Name a bird in the order Trogoniformes (trogons)
 "Name a bird with ""black"" in its name"
 "Name a bird with ""brown"" in its name"
 "Name a bird with ""white"" in its name"
@@ -47,7 +47,7 @@ questionString
 "Name a bird with ""common"" in its name"
 "Name a bird with ""short"" in its name"
 "Name a bird with ""long"" in its name"
-"Name a bird with at least two hyphens in its name"
-"Name a bird that is in the top 500 most observed species on eBird"
+Name a bird with at least two hyphens in its name
+Name a bird that is in the top 500 most observed species on eBird
 "Name a bird with more than 500,000 observations on eBird"
 "Name a bird with fewer than 1,000 observations on eBird"

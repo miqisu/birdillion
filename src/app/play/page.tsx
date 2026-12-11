@@ -40,10 +40,12 @@ export default function PlayPage() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-    // Prevent simultaneous submissions.
+    // Prevent simultaneous submissions
     const submittedRef = useRef(false);
+    
+    const answerInputRef = useRef<HTMLInputElement>(null);
 
-    // Read initial game information from the URL.
+    // Read initial game information from the URL
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
 
@@ -61,7 +63,20 @@ export default function PlayPage() {
         setDeadlineAt(deadline);
     }, []);
 
-    // Submit an answer, optionally confirming a suggestion.
+    // Focus the answer input
+    useEffect(() => {
+        if (!loading && !feedback && question) {
+            const input = answerInputRef.current;
+
+            input?.focus();
+
+            if (attemptError) {
+                input?.select();
+            }
+        }
+    }, [loading, feedback, position, question, attemptError]);
+
+    // Submit an answer, optionally confirming a suggestion
     const submitAnswer = useCallback(
         async (submittedAnswer: string, confirmBirdID?: string) => {
             if (!gameID || submittedRef.current || feedback) return;
@@ -94,7 +109,8 @@ export default function PlayPage() {
                     );
                 }
 
-                // Alias or fuzzy match: ask the player to confirm.
+                // Alias or fuzzy match: 
+                // Ask user to confirm
                 if (data.requiresConfirmation) {
                     setPendingSuggestion(data.suggestion);
                     setAttemptError("");
@@ -102,17 +118,18 @@ export default function PlayPage() {
                     return;
                 }
 
-                // Incorrect answer: keep the question open.
+                // Incorrect answer: 
+                // Keep the question open
                 if (!data.questionEnded) {
                     setPendingSuggestion(null);
                     setAttemptError("Incorrect! Try another bird.");
-                    setAnswer("");
 
                     submittedRef.current = false;
                     return;
                 }
 
-                // Correct answer or timeout: finish the question.
+                // Correct answer or timeout: 
+                // Finish the question
                 setPendingSuggestion(null);
                 setAttemptError("");
 
@@ -138,7 +155,7 @@ export default function PlayPage() {
         [gameID, position, feedback]
     );
 
-    // Countdown based on the server-provided deadline.
+    // Countdown based on deadline
     useEffect(() => {
         if (!deadlineAt || feedback || !gameID) return;
 
@@ -164,7 +181,7 @@ export default function PlayPage() {
         return () => clearInterval(interval);
     }, [deadlineAt, feedback, gameID, submitAnswer]);
 
-    // Move to the next question.
+    // Move to the next question
     async function nextQuestion() {
         setLoading(true);
         setError("");
@@ -227,7 +244,7 @@ export default function PlayPage() {
         setAttemptError("");
         setError("");
 
-        // If a suggestion is pending, the second submission confirms it.
+        // If a suggestion is pending, confirm with second submission
         if (pendingSuggestion) {
             submitAnswer(
                 pendingSuggestion.originalAnswer,
@@ -238,7 +255,7 @@ export default function PlayPage() {
         }
     }
 
-    // Editing the answer cancels any previous suggestion.
+    // Editing the answer cancels any previous suggestion
     function handleAnswerChange(value: string) {
         setAnswer(value);
 
@@ -367,6 +384,8 @@ export default function PlayPage() {
                                         placeholder="Enter a bird species..."
                                         autoComplete="off"
                                         maxLength={100}
+                                        ref={answerInputRef}
+                                        autoFocus
                                         className="min-w-0 flex-1 rounded-xl border border-white/70 bg-white/90 px-4 py-3 text-base outline-none transition focus:border-slate-500"
                                     />
 
