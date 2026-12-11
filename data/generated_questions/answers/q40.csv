@@ -1,54 +1,77 @@
 commonName,scientificName,numberOfOccurrences
-African Darter,Anhinga rufa,53454
-Australasian Darter,Anhinga novaehollandiae,262206
-Northern Gannet,Morus bassanus,663897
-Christmas Island Frigatebird,Fregata andrewsi,2209
-Lesser Frigatebird,Fregata ariel,20720
-Reed Cormorant,Microcarbo africanus,113541
-Magnificent Frigatebird,Fregata magnificens,658559
-Cocos Booby,Sula brewsteri,33573
-Cape Cormorant,Phalacrocorax capensis,17977
-Crowned Cormorant,Microcarbo coronatus,7153
-Imperial Cormorant,Leucocarbo atriceps,62289
-Bank Cormorant,Phalacrocorax neglectus,3513
-Socotra Cormorant,Phalacrocorax nigrogularis,7784
-Pitt Island Shag,Phalacrocorax featherstoni,1847
-Masked Booby,Sula dactylatra,22533
-Anhinga,Anhinga anhinga,1355699
-Great Cormorant,Phalacrocorax carbo,2928033
-Black-faced Cormorant,Phalacrocorax fuscescens,23026
-Brandt's Cormorant,Urile penicillatus,372465
-Auckland Islands Shag,Leucocarbo colensoi,831
-Chatham Islands Shag,Leucocarbo onslowi,713
-Abbott's Booby,Papasula abbotti,633
-New Zealand King Shag,Leucocarbo carunculatus,1956
-Campbell Islands Shag,Leucocarbo campbelli,502
-Red-legged Cormorant,Poikilocarbo gaimardi,22224
-Blue-footed Booby,Sula nebouxii,53019
-Little Black Cormorant,Phalacrocorax sulcirostris,437186
-European Shag,Gulosus aristotelis,246147
-Flightless Cormorant,Nannopterum harrisi,4199
-Red-footed Booby,Sula sula,48242
-Oriental Darter,Anhinga melanogaster,204300
-Bounty Islands Shag,Leucocarbo ranfurlyi,139
-Spotted Shag,Phalacrocorax punctatus,27472
-Cape Gannet,Morus capensis,7441
-Japanese Cormorant,Phalacrocorax capillatus,13363
-Guanay Cormorant,Leucocarbo bougainvilliorum,18925
-Pied Cormorant,Phalacrocorax varius,230653
-Magellanic Cormorant,Leucocarbo magellanicus,24552
-Little Cormorant,Microcarbo niger,657500
-Stewart Island Shag,Leucocarbo chalconotus,10144
-Pelagic Cormorant,Urile pelagicus,537354
-Red-faced Cormorant,Urile urile,13604
-Little Pied Cormorant,Microcarbo melanoleucos,646883
-Ascension Frigatebird,Fregata aquila,272
-Nazca Booby,Sula granti,19154
-Australasian Gannet,Morus serrator,91439
-Brown Booby,Sula leucogaster,111864
-Indian Cormorant,Phalacrocorax fuscicollis,186001
-Double-crested Cormorant,Nannopterum auritum,9425873
-Great Frigatebird,Fregata minor,46976
-Pygmy Cormorant,Microcarbo pygmaeus,111884
-Peruvian Booby,Sula variegata,41748
-Neotropic Cormorant,Nannopterum brasilianum,1220941
+Indigo-banded Kingfisher,Ceyx cyanopectus,1133
+Banded White-eye,Zosterops vellalavella,28
+Double-banded Graytail,Xenerpestes minlosi,1744
+Wing-banded Antbird,Myrmornis torquata,824
+Double-banded Sandgrouse,Pterocles bicinctus,9864
+Buff-banded Tyrannulet,Mecocerculus hellmayri,1088
+Black-banded Owl,Strix huhula,6941
+Banded Lapwing,Vanellus tricolor,14680
+Banded Kestrel,Falco zoniventris,537
+Banded Bay Cuckoo,Cacomantis sonneratii,30932
+Red-banded Flowerpecker,Dicaeum eximium,411
+Banded Stilt,Cladorhynchus leucocephalus,11461
+Buff-banded Rail,Gallirallus philippensis,73369
+Southern Banded Snake-Eagle,Circaetus fasciolatus,1797
+Wing-banded Hornero,Furnarius figulus,25633
+White-banded Tanager,Neothraupis fasciata,3815
+Wing-banded Wren,Microcerculus bambla,3091
+Brown-banded Puffbird,Notharchus ordii,2070
+Banded Yellow Robin,Eopsaltria placens,110
+Double-banded Courser,Smutsornis africanus,7479
+Purple-banded Sunbird,Cinnyris bifasciatus,13798
+Two-banded Plover,Anarhynchus falklandicus,21569
+Banded Prinia,Prinia bairdii,3819
+Banded Sunbird,Anthreptes rubritorques,316
+Banded Honeyeater,Cissomela pectoralis,7191
+Double-banded Plover,Anarhynchus bicinctus,45415
+Cinnamon-banded Kingfisher,Todiramphus australasia,1084
+Rufous-banded Honeyeater,Conopophila albogularis,20187
+Gray-banded Munia,Lonchura vana,110
+Black-banded Barbet,Psilopogon javensis,1204
+Banded Whiteface,Aphelocephala nigricincta,1098
+Banded Kingfisher,Lacedo pulchella,9327
+Banded Wren,Thryophilus pleurostictus,28200
+Blue-banded Pitta,Erythropitta arquata,719
+Orange-banded Flycatcher,Nephelomyias lintoni,763
+Black-banded Crake,Rufirallus fasciatus,1503
+Banded Quail,Philortyx fasciatus,1578
+Buff-banded Bushbird,Cincloramphus bivittatus,649
+Scarlet-banded Barbet,Capito wallacei,369
+Blue-banded Toucanet,Aulacorhynchus coeruleicinctis,4075
+White-banded Tyrannulet,Mecocerculus stictopterus,18563
+Four-banded Sandgrouse,Pterocles quadricinctus,1813
+Chestnut-banded Plover,Anarhynchus pallidus,3537
+Rufous-banded Owl,Strix albitarsis,4735
+White-banded Mockingbird,Mimus triurus,35208
+Three-banded Courser,Rhinoptilus cinctus,3384
+Red-banded Fruiteater,Pipreola whitelyi,252
+Three-banded Rosefinch,Carpodacus trifasciatus,581
+Many-banded Aracari,Pteroglossus pluricinctus,15518
+Banded Parisoma,Curruca boehmi,5239
+Banded Barbet,Lybius undatus,1299
+Orange-banded Thrush,Geokichla peronii,1189
+Two-banded Warbler,Myiothlypis bivittata,8800
+Two-banded Puffbird,Hypnelus bicinctus,6818
+Malayan Banded-Pitta,Hydrornis irena,2313
+Brown-banded Antpitta,Grallaria milleri,4258
+Black-banded Fruit-Dove,Ptilinopus alligator,865
+Banded Martin,Neophedina cincta,14374
+Three-banded Plover,Thinornis tricollaris,63191
+Javan Blue-banded Kingfisher,Alcedo euryzona,102
+White-banded Swallow,Atticora fasciata,36179
+Bornean Banded-Pitta,Hydrornis schwaneri,1224
+Black-banded Flycatcher,Ficedula timorensis,478
+Banded Wattle-eye,Platysteira laticincta,112
+Western Banded Snake-Eagle,Circaetus cinerascens,6735
+Three-banded Warbler,Basileuterus trifasciatus,2593
+Banded Broadbill,Eurylaimus javanicus,12346
+Banded Antbird,Dichrozona cincta,1728
+Double-banded Pygmy-Tyrant,Lophotriccus vitiosus,7061
+Fine-banded Woodpecker,Campethera taeniolaema,1699
+Banded Cotinga,Cotinga maculata,282
+Malaysian Blue-banded Kingfisher,Alcedo peninsulae,1805
+Banded Woodpecker,Chrysophlegma miniaceum,17890
+Black-banded Woodcreeper,Dendrocolaptes picumnus,10268
+Rufous-banded Miner,Geositta rufipennis,14167
+Banded Ground-Cuckoo,Neomorphus radiolosus,356

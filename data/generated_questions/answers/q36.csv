@@ -1,20 +1,85 @@
 commonName,scientificName,numberOfOccurrences
-Eastern Rockhopper Penguin,Eudyptes filholi,1048
-Royal Penguin,Eudyptes schlegeli,830
-Chinstrap Penguin,Pygoscelis antarcticus,8105
-Galapagos Penguin,Spheniscus mendiculus,7708
-Southern Rockhopper Penguin,Eudyptes chrysocome,3603
-Magellanic Penguin,Spheniscus magellanicus,23270
-King Penguin,Aptenodytes patagonicus,9316
-Snares Penguin,Eudyptes robustus,611
-Yellow-eyed Penguin,Megadyptes antipodes,4334
-Emperor Penguin,Aptenodytes forsteri,1246
-Little Penguin,Eudyptula minor,21939
-Fiordland Penguin,Eudyptes pachyrhynchus,3121
-Adelie Penguin,Pygoscelis adeliae,5780
-Humboldt Penguin,Spheniscus humboldti,9141
-Moseley's Rockhopper Penguin,Eudyptes moseleyi,358
-Macaroni Penguin,Eudyptes chrysolophus,2976
-Gentoo Penguin,Pygoscelis papua,19323
-Erect-crested Penguin,Eudyptes sclateri,552
-African Penguin,Spheniscus demersus,6595
+White-spotted Woodpecker,Veniliornis spilogaster,40846
+Spotted Towhee,Pipilo maculatus,4457978
+Fine-spotted Woodpecker,Campethera punctuligera,2674
+Spotted Harrier,Circus assimilis,21772
+Yellow-spotted Bush Sparrow,Gymnoris pyrgita,7564
+Spotted Kestrel,Falco moluccensis,3599
+Spotted Greenbul,Ixonotus guttatus,3380
+Spotted Imperial-Pigeon,Ducula carola,234
+Middle Spotted Woodpecker,Dendrocoptes medius,79259
+Spotted Tanager,Ixothraupis punctata,12794
+Spotted Woodcreeper,Xiphorhynchus erythropygius,52017
+Blue-spotted Wood-Dove,Turtur afer,25280
+Buff-spotted Woodpecker,Pardipicus nivosus,3931
+Black-spotted Barbet,Capito niger,2983
+Spotted Buttonquail,Turnix ocellatus,465
+Spotted Antbird,Hylophylax naevioides,26494
+Spotted Antpitta,Hylopezus macularius,1534
+Spotted Tody-Flycatcher,Todirostrum maculatum,22990
+Spotted Quail-thrush,Cinclosoma punctatum,5875
+White-spotted Flufftail,Sarothrura pulchra,6667
+Spotted Jewel-babbler,Ptilorrhoa leucosticta,722
+Spotted Barbtail,Premnoplex brunnescens,31980
+Spotted Eagle-Owl,Bubo africanus,15313
+Black-spotted Bare-eye,Phlegopsis nigromaculata,8197
+Yellow-spotted Barbet,Buccanodon duchaillui,7241
+Lesser Spotted Eagle,Clanga pomarina,46687
+Spotted Whistling-Duck,Dendrocygna guttata,2858
+Buff-spotted Flameback,Chrysocolaptes lucidus,1221
+Spotted Wren,Campylorhynchus gularis,6596
+Great Spotted Cuckoo,Clamator glandarius,42941
+Spotted Ground-Thrush,Geokichla guttata,1106
+Heart-spotted Woodpecker,Hemicircus canente,16268
+Spotted Crake,Porzana porzana,21600
+White-spotted Wattle-eye,Dyaphorophyia tonsa,178
+Spotted Flycatcher,Muscicapa striata,406308
+Yellow-spotted Honeyeater,Meliphaga notata,41084
+Buff-spotted Flufftail,Sarothrura elegans,1940
+Lesser Spotted Woodpecker,Dryobates minor,119478
+Spotted Forktail,Enicurus maculatus,18075
+Spotted Elachura,Elachura formosa,3641
+Spotted Wood-Owl,Strix seloputo,3938
+Pearl-spotted Owlet,Glaucidium perlatum,21407
+Spotted Pardalote,Pardalotus punctatus,353240
+Spotted Owlet,Athene brama,188293
+Golden-spotted Ground Dove,Metriopelia aymara,4100
+Spotted Berrypecker,Melanocharis piperata,169
+Unspotted Saw-whet Owl,Aegolius ridgwayi,1230
+Spotted Shag,Phalacrocorax punctatus,27472
+Spotted Piculet,Picumnus pygmaeus,3219
+Spotted Morning-Thrush,Cichladusa guttata,17539
+Spotted Fantail,Rhipidura perlata,3327
+Spotted Honeyguide,Indicator maculatus,746
+African Spotted Creeper,Salpornis salvadori,1843
+Emerald-spotted Wood-Dove,Turtur chalcospilos,88380
+Spotted Catbird,Ailuroedus maculosus,19395
+Spotted Bamboowren,Psilorhamphus guttatus,3736
+Pink-spotted Fruit-Dove,Ptilinopus perlatus,2269
+Spotted Rail,Pardirallus maculatus,6269
+Great Spotted Woodpecker,Dendrocopos major,1443095
+Spotted Thick-knee,Burhinus capensis,25692
+Star-spotted Nightjar,Caprimulgus stellatus,94
+Spotted Sandgrouse,Pterocles senegallus,5589
+Spotted Bowerbird,Chlamydera maculata,14025
+Olive-spotted Hummingbird,Talaphorus chlorocercus,2744
+Spotted Scrubwren,Sericornis maculatus,29003
+Forty-spotted Pardalote,Pardalotus quadragintus,2555
+Spotted Dove,Spilopelia chinensis,2268841
+Many-spotted Hummingbird,Taphrospilus hypostictus,9257
+Indian Spotted Eagle,Clanga hastata,13819
+Spotted Sandpiper,Actitis macularius,3182825
+Little Spotted Kiwi,Apteryx owenii,1565
+Spotted Nightjar,Eurostopodus argus,4693
+Greater Spotted Eagle,Clanga clanga,69332
+Spotted Wood-Quail,Odontophorus guttatus,15239
+Spotted Nothura,Nothura maculosa,45088
+Spotted Laughingthrush,Ianthocincla ocellata,5806
+Great Spotted Kiwi,Apteryx maxima,3338
+Spotted Bush Warbler,Locustella thoracica,2221
+Spotted Honeyeater,Xanthotis polygrammus,604
+Spotted Kingfisher,Actenoides lindsayi,2481
+Indian Spotted Creeper,Salpornis spilonota,1246
+Spotted Puffbird,Bucco tamatia,3806
+White-spotted Munia,Mayrimunia leucosticta,135
+Spotted Redshank,Tringa erythropus,195830

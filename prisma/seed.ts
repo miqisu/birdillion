@@ -1,12 +1,12 @@
 import "dotenv/config";
 import { PrismaClient } from "../generated/prisma/client";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { PrismaPg } from "@prisma/adapter-pg";
 import { parse } from "csv-parse/sync";
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 
-const adapter = new PrismaBetterSqlite3({
-    url: process.env.DATABASE_URL!,
+const adapter = new PrismaPg({
+    connectionString: process.env.POSTGRES_DIRECT_URL!,
 });
 
 const prisma = new PrismaClient({ adapter });
@@ -116,10 +116,27 @@ async function importQuestions() {
     console.log(`Found ${questions.length} questions.`);
     console.log(`Found ${birds.length} birds in the database.`);
 
-    // Remove previously imported questions and answers.
-    // This makes the import repeatable.
-    await prisma.answer.deleteMany();
-    await prisma.question.deleteMany();
+    // Validate all answer files before deleting existing questions.
+    for (let i = 0; i < questions.length; i++) {
+        const answerPath = path.join(
+            answersDir,
+            `q${i + 1}.csv`
+        );
+
+        if (!existsSync(answerPath)) {
+            throw new Error(`Missing answer file: ${answerPath}`);
+        }
+    }
+
+    // Clear previous game sessions, questions and answers.
+    // Preserve birds and bird aliases.
+    await prisma.$transaction([
+        prisma.gameSession.deleteMany(),
+        prisma.answer.deleteMany(),
+        prisma.question.deleteMany(),
+    ]);
+
+    console.log("Cleared existing game sessions, questions and answers.");
 
     // Process each question.
     for (let i = 0; i < questions.length; i++) {

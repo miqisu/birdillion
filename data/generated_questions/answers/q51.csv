@@ -1,0 +1,506 @@
+commonName,scientificName,numberOfOccurrences
+American Robin,Turdus migratorius,28408345
+American Crow,Corvus brachyrhynchos,28080729
+Northern Cardinal,Cardinalis cardinalis,26639645
+Mourning Dove,Zenaida macroura,26052600
+Blue Jay,Cyanocitta cristata,23613330
+Mallard,Anas platyrhynchos,22049294
+European Starling,Sturnus vulgaris,21917762
+Song Sparrow,Melospiza melodia,21395146
+House Sparrow,Passer domesticus,20554729
+Canada Goose,Branta canadensis,19997313
+Red-winged Blackbird,Agelaius phoeniceus,19810460
+American Goldfinch,Spinus tristis,19574682
+House Finch,Haemorhous mexicanus,18817985
+Downy Woodpecker,Dryobates pubescens,18341148
+Black-capped Chickadee,Poecile atricapillus,18195178
+Turkey Vulture,Cathartes aura,15715901
+Red-bellied Woodpecker,Melanerpes carolinus,15155334
+Dark-eyed Junco,Junco hyemalis,14235761
+Northern Flicker,Colaptes auratus,14193441
+White-breasted Nuthatch,Sitta carolinensis,13874228
+Rock Pigeon,Columba livia,13308306
+Tufted Titmouse,Baeolophus bicolor,13126696
+Great Blue Heron,Ardea herodias,12730753
+Carolina Wren,Thryothorus ludovicianus,12666202
+Common Grackle,Quiscalus quiscula,11891876
+Barn Swallow,Hirundo rustica,11532722
+Yellow-rumped Warbler,Setophaga coronata,11346863
+Northern Mockingbird,Mimus polyglottos,11059602
+Red-tailed Hawk,Buteo jamaicensis,10850732
+Ring-billed Gull,Larus delawarensis,10238908
+Common Raven,Corvus corax,9581396
+Double-crested Cormorant,Nannopterum auritum,9425873
+White-throated Sparrow,Zonotrichia albicollis,9392347
+Great Egret,Ardea alba,9389339
+Killdeer,Charadrius vociferus,9109080
+Gray Catbird,Dumetella carolinensis,9043900
+Chipping Sparrow,Spizella passerina,8608809
+Carolina Chickadee,Poecile carolinensis,8396358
+Brown-headed Cowbird,Molothrus ater,7903169
+Common Yellowthroat,Geothlypis trichas,7791300
+Eastern Bluebird,Sialia sialis,7777145
+Tree Swallow,Tachycineta bicolor,7560947
+Hairy Woodpecker,Leuconotopicus villosus,7196131
+Bald Eagle,Haliaeetus leucocephalus,6982924
+Eurasian Collared-Dove,Streptopelia decaocto,6868724
+Cedar Waxwing,Bombycilla cedrorum,6813360
+Eastern Phoebe,Sayornis phoebe,6799411
+Ruby-crowned Kinglet,Corthylio calendula,6789769
+Belted Kingfisher,Megaceryle alcyon,6427031
+Northern Yellow Warbler,Setophaga aestiva,6148127
+Osprey,Pandion haliaetus,6146871
+Northern House Wren,Troglodytes aedon,6121784
+American Herring Gull,Larus smithsonianus,6109712
+White-crowned Sparrow,Zonotrichia leucophrys,6040875
+Red-breasted Nuthatch,Sitta canadensis,5491920
+Black Vulture,Coragyps atratus,5480980
+Red-eyed Vireo,Vireo olivaceus,5469514
+American Coot,Fulica americana,5289240
+Eastern Towhee,Pipilo erythrophthalmus,5116209
+Eurasian Blackbird,Turdus merula,5114454
+Pileated Woodpecker,Dryocopus pileatus,5113538
+American Kestrel,Falco sparverius,5078581
+Blue-gray Gnatcatcher,Polioptila caerulea,5019217
+Red-shouldered Hawk,Buteo lineatus,4697590
+Wood Duck,Aix sponsa,4619295
+Bufflehead,Bucephala albeola,4581881
+Pied-billed Grebe,Podilymbus podiceps,4525955
+Green-winged Teal,Anas crecca,4514864
+Anna's Hummingbird,Calypte anna,4488148
+Gadwall,Mareca strepera,4471513
+Spotted Towhee,Pipilo maculatus,4457978
+Ruby-throated Hummingbird,Archilochus colubris,4440253
+Northern Shoveler,Spatula clypeata,4408513
+Baltimore Oriole,Icterus galbula,4046277
+Snowy Egret,Egretta thula,4031169
+Common Wood-Pigeon,Columba palumbus,3887486
+Lesser Goldfinch,Spinus psaltria,3873099
+Cooper's Hawk,Astur cooperii,3862557
+Eastern Kingbird,Tyrannus tyrannus,3809429
+American Redstart,Setophaga ruticilla,3786857
+Chimney Swift,Chaetura pelagica,3737274
+Indigo Bunting,Passerina cyanea,3724587
+Eastern Wood-Pewee,Contopus virens,3642026
+Common Merganser,Mergus merganser,3615206
+Great Tit,Parus major,3600988
+Savannah Sparrow,Passerculus sandwichensis,3595790
+Great Crested Flycatcher,Myiarchus crinitus,3564119
+Golden-crowned Kinglet,Regulus satrapa,3497040
+Brown Thrasher,Toxostoma rufum,3430438
+Fish Crow,Corvus ossifragus,3369803
+Northern Harrier,Circus hudsonius,3333099
+Pine Siskin,Spinus pinus,3329767
+Black Phoebe,Sayornis nigricans,3321153
+European Robin,Erithacus rubecula,3294691
+Great-tailed Grackle,Quiscalus mexicanus,3262866
+Eurasian Magpie,Pica pica,3246560
+Spotted Sandpiper,Actitis macularius,3182825
+American Wigeon,Mareca americana,3163364
+Hermit Thrush,Catharus guttatus,3120822
+Gray Heron,Ardea cinerea,3120656
+Common Chaffinch,Fringilla coelebs,3116229
+Ring-necked Duck,Aythya collaris,3101125
+White Wagtail,Motacilla alba,3092657
+Black-and-white Warbler,Mniotilta varia,3089821
+Great Black-backed Gull,Larus marinus,3082090
+Common Goldeneye,Bucephala clangula,3078389
+Bewick's Wren,Thryomanes bewickii,3077377
+Swamp Sparrow,Melospiza georgiana,3077245
+Eurasian Blue Tit,Cyanistes caeruleus,3056588
+Mute Swan,Cygnus olor,3053612
+Hooded Merganser,Lophodytes cucullatus,3013819
+Green Heron,Butorides virescens,2986578
+European Goldfinch,Carduelis carduelis,2972060
+White-winged Dove,Zenaida asiatica,2950850
+Great Cormorant,Phalacrocorax carbo,2928033
+Northern Rough-winged Swallow,Stelgidopteryx serripennis,2893575
+Common Myna,Acridotheres tristis,2872406
+Greater Yellowlegs,Tringa melanoleuca,2866432
+Carrion Crow,Corvus corone,2789098
+Northern Parula,Setophaga americana,2785300
+Pine Warbler,Setophaga pinus,2778478
+Field Sparrow,Spizella pusilla,2777464
+Brown Creeper,Certhia americana,2763778
+Laughing Gull,Leucophaeus atricilla,2757454
+Purple Finch,Haemorhous purpureus,2736923
+California Scrub-Jay,Aphelocoma californica,2673045
+Common Loon,Gavia immer,2640004
+Blue-winged Teal,Spatula discors,2619175
+Rose-breasted Grosbeak,Pheucticus ludovicianus,2614839
+Little Egret,Egretta garzetta,2613056
+Orange-crowned Warbler,Leiothlypis celata,2611031
+Palm Warbler,Setophaga palmarum,2596351
+Black-headed Gull,Chroicocephalus ridibundus,2592670
+Ruddy Duck,Oxyura jamaicensis,2583926
+Wild Turkey,Meleagris gallopavo,2574524
+Ovenbird,Seiurus aurocapilla,2561378
+Steller's Jay,Cyanocitta stelleri,2518663
+Black-crowned Night Heron,Nycticorax nycticorax,2513775
+Yellow-bellied Sapsucker,Sphyrapicus varius,2492728
+American Black Duck,Anas rubripes,2491284
+Western Cattle-Egret,Ardea ibis,2488513
+Black-billed Magpie,Pica hudsonia,2471981
+Eurasian Coot,Fulica atra,2460826
+Least Sandpiper,Calidris minutilla,2394898
+Northern Pintail,Anas acuta,2379669
+Red-breasted Merganser,Mergus serrator,2367476
+Brown Pelican,Pelecanus occidentalis,2356521
+Great Kiskadee,Pitangus sulphuratus,2337123
+Warbling Vireo,Vireo gilvus,2328766
+Bushtit,Psaltriparus minimus,2327703
+White-eyed Vireo,Vireo griseus,2279056
+Spotted Dove,Spilopelia chinensis,2268841
+Lesser Scaup,Aythya affinis,2250080
+Sandhill Crane,Antigone canadensis,2246763
+Swainson's Thrush,Catharus ustulatus,2230056
+Eastern Meadowlark,Sturnella magna,2174190
+Common Chiffchaff,Phylloscopus collybita,2165100
+American Tree Sparrow,Spizelloides arborea,2150791
+Eurasian Wren,Troglodytes troglodytes,2136520
+Wood Thrush,Hylocichla mustelina,2131106
+Eurasian Moorhen,Gallinula chloropus,2089714
+European Greenfinch,Chloris chloris,2051433
+Western Meadowlark,Sturnella neglecta,2047064
+White Ibis,Eudocimus albus,2032658
+Purple Martin,Progne subis,2029684
+Cliff Swallow,Petrochelidon pyrrhonota,2027521
+Chestnut-backed Chickadee,Poecile rufescens,2018423
+Common Buzzard,Buteo buteo,1989678
+Eurasian Jackdaw,Coloeus monedula,1976934
+Eurasian Kestrel,Falco tinnunculus,1952902
+Little Blue Heron,Egretta caerulea,1947114
+Eurasian Tree Sparrow,Passer montanus,1919483
+Wilson's Warbler,Cardellina pusilla,1899807
+Black-throated Green Warbler,Setophaga virens,1884152
+American White Pelican,Pelecanus erythrorhynchos,1861530
+Black Kite,Milvus migrans,1858227
+Lesser Yellowlegs,Tringa flavipes,1844885
+Tropical Kingbird,Tyrannus melancholicus,1829388
+California Towhee,Melozone crissalis,1827955
+Eurasian Blackcap,Sylvia atricapilla,1814880
+Brewer's Blackbird,Euphagus cyanocephalus,1803216
+Ring-necked Pheasant,Phasianus colchicus,1795090
+Caspian Tern,Hydroprogne caspia,1782140
+Marsh Wren,Cistothorus palustris,1766789
+Magnolia Warbler,Setophaga magnolia,1756895
+Chestnut-sided Warbler,Setophaga pensylvanica,1741480
+Willet,Tringa semipalmata,1717421
+Black-bellied Plover,Pluvialis squatarola,1711634
+Fox Sparrow,Passerella iliaca,1706786
+Lincoln's Sparrow,Melospiza lincolnii,1685658
+Australian Magpie,Gymnorhina tibicen,1682282
+Scarlet Tanager,Piranga olivacea,1681603
+Dunlin,Calidris alpina,1667075
+Horned Lark,Eremophila alpestris,1666525
+Common Gallinule,Gallinula galeata,1663673
+Summer Tanager,Piranga rubra,1648732
+Nashville Warbler,Leiothlypis ruficapilla,1643568
+Violet-green Swallow,Tachycineta thalassina,1622385
+Lesser Black-backed Gull,Larus fuscus,1621779
+Golden-crowned Sparrow,Zonotrichia atricapilla,1602495
+Southern House Wren,Troglodytes musculus,1581023
+Acorn Woodpecker,Melanerpes formicivorus,1580935
+Peregrine Falcon,Falco peregrinus,1569257
+Say's Phoebe,Sayornis saya,1563294
+Sharp-shinned Hawk,Accipiter striatus,1548454
+Rose-ringed Parakeet,Psittacula krameri,1544126
+Red-headed Woodpecker,Melanerpes erythrocephalus,1538590
+Sanderling,Calidris alba,1532180
+European Herring Gull,Larus argentatus,1529374
+Black-necked Stilt,Himantopus mexicanus,1521783
+Little Grebe,Tachybaptus ruficollis,1481174
+Blue-headed Vireo,Vireo solitarius,1476531
+Semipalmated Plover,Charadrius semipalmatus,1476355
+Song Thrush,Turdus philomelos,1472715
+Merlin,Falco columbarius,1466352
+Great Horned Owl,Bubo virginianus,1458085
+Western Bluebird,Sialia mexicana,1452206
+Forster's Tern,Sterna forsteri,1446912
+Great Spotted Woodpecker,Dendrocopos major,1443095
+Tennessee Warbler,Leiothlypis peregrina,1431821
+California Gull,Larus californicus,1410114
+Ruddy Turnstone,Arenaria interpres,1405293
+Eurasian Jay,Garrulus glandarius,1393603
+Common Tern,Sterna hirundo,1392243
+Tricolored Heron,Egretta tricolor,1389996
+Glaucous-winged Gull,Larus glaucescens,1385017
+Wilson's Snipe,Gallinago delicata,1383908
+Redhead,Aythya americana,1382998
+House Crow,Corvus splendens,1378129
+Boat-tailed Grackle,Quiscalus major,1375803
+Hooded Crow,Corvus cornix,1362408
+Bank Swallow,Riparia riparia,1359007
+Anhinga,Anhinga anhinga,1355699
+Loggerhead Shrike,Lanius ludovicianus,1353098
+Black-headed Grosbeak,Pheucticus melanocephalus,1341208
+Veery,Catharus fuscescens,1332191
+California Quail,Callipepla californica,1320437
+Red-vented Bulbul,Pycnonotus cafer,1303620
+Least Flycatcher,Empidonax minimus,1295858
+Horned Grebe,Podiceps auritus,1290571
+Large-billed Crow,Corvus macrorhynchos,1282920
+Mountain Chickadee,Poecile gambeli,1282064
+Common Sandpiper,Actitis hypoleucos,1282038
+Dunnock,Prunella modularis,1280757
+Orchard Oriole,Icterus spurius,1280688
+Western Kingbird,Tyrannus verticalis,1279116
+Black Drongo,Dicrurus macrocercus,1276660
+Rufous-collared Sparrow,Zonotrichia capensis,1265038
+Long-tailed Tit,Aegithalos caudatus,1246541
+Welcome Swallow,Hirundo neoxena,1237770
+Northern Waterthrush,Parkesia noveboracensis,1232922
+Barred Owl,Strix varia,1224616
+Bonaparte's Gull,Chroicocephalus philadelphia,1224320
+Western Tanager,Piranga ludoviciana,1222213
+Neotropic Cormorant,Nannopterum brasilianum,1220941
+White-throated Kingfisher,Halcyon smyrnensis,1220606
+Eastern Cattle-Egret,Ardea coromanda,1215296
+Western Gull,Larus occidentalis,1209588
+Yellow-billed Cuckoo,Coccyzus americanus,1206473
+Eurasian Linnet,Linaria cannabina,1203422
+Graylag Goose,Anser anser,1202948
+Magpie-lark,Grallina cyanoleuca,1197991
+Common Swift,Apus apus,1196279
+Common Kingfisher,Alcedo atthis,1193018
+Western House-Martin,Delichon urbicum,1185328
+Blue-gray Tanager,Thraupis episcopus,1171881
+Eurasian Skylark,Alauda arvensis,1163620
+Black Redstart,Phoenicurus ochruros,1158712
+Yellow-throated Vireo,Vireo flavifrons,1153836
+Royal Tern,Thalasseus maximus,1144346
+Great Crested Grebe,Podiceps cristatus,1141323
+Western Wood-Pewee,Contopus sordidulus,1131301
+Winter Wren,Troglodytes hiemalis,1126674
+Yellow-legged Gull,Larus michahellis,1123608
+Crested Caracara,Caracara plancus,1123511
+American Pipit,Anthus rubescens,1115898
+Glossy Ibis,Plegadis falcinellus,1112466
+Redpoll,Acanthis flammea,1109509
+Blue Grosbeak,Passerina caerulea,1107962
+Oriental Magpie-Robin,Copsychus saularis,1104706
+Northern Lapwing,Vanellus vanellus,1102655
+Meadow Pipit,Anthus pratensis,1099408
+Nuttall's Woodpecker,Dryobates nuttallii,1099016
+Common Tailorbird,Orthotomus sutorius,1098946
+Snow Goose,Anser caerulescens,1098811
+Surf Scoter,Melanitta perspicillata,1093817
+Greater Scaup,Aythya marila,1087683
+European Stonechat,Saxicola rubicola,1073043
+Bananaquit,Coereba flaveola,1070659
+Asian Koel,Eudynamys scolopaceus,1066504
+Rainbow Lorikeet,Trichoglossus moluccanus,1065681
+Blackburnian Warbler,Setophaga fusca,1062446
+Tufted Duck,Aythya fuligula,1053170
+Gray Wagtail,Motacilla cinerea,1049760
+Semipalmated Sandpiper,Calidris pusilla,1045747
+Black-throated Blue Warbler,Setophaga caerulescens,1040337
+Western Marsh Harrier,Circus aeruginosus,1039686
+Brown-headed Nuthatch,Sitta pusilla,1031970
+Southern Lapwing,Vanellus chilensis,1031438
+Common Eider,Somateria mollissima,1022141
+Solitary Sandpiper,Tringa solitaria,1018851
+Oak Titmouse,Baeolophus inornatus,1012224
+Ladder-backed Woodpecker,Dryobates scalaris,997643
+Broad-winged Hawk,Buteo platypterus,989293
+Social Flycatcher,Myiozetetes similis,985934
+Willie-wagtail,Rhipidura leucophrys,985532
+European Serin,Serinus serinus,984522
+Black-bellied Whistling-Duck,Dendrocygna autumnalis,978104
+Ruddy Ground Dove,Columbina talpacoti,973140
+Black-chinned Hummingbird,Archilochus alexandri,971314
+Trumpeter Swan,Cygnus buccinator,969560
+Verdin,Auriparus flaviceps,967667
+Cinnamon Teal,Spatula cyanoptera,967630
+Blackpoll Warbler,Setophaga striata,960518
+Common Redshank,Tringa totanus,953958
+Masked Lapwing,Vanellus miles,947074
+Greater Coucal,Centropus sinensis,945277
+Black-winged Stilt,Himantopus himantopus,940824
+Eared Grebe,Podiceps nigricollis,937757
+Spotless Starling,Sturnus unicolor,936819
+Eurasian Wigeon,Mareca penelope,934497
+American Avocet,Recurvirostra americana,933435
+Western Flycatcher,Empidonax difficilis,930551
+Eared Dove,Zenaida auriculata,928985
+Laughing Dove,Spilopelia senegalensis,918833
+Clay-colored Thrush,Turdus grayi,918818
+Willow Flycatcher,Empidonax traillii,917244
+Vermilion Flycatcher,Pyrocephalus rubinus,916377
+Yellow-throated Warbler,Setophaga dominica,900275
+Lark Sparrow,Chondestes grammacus,900011
+Western Grebe,Aechmophorus occidentalis,899113
+Long-tailed Duck,Clangula hyemalis,894627
+Eurasian Nuthatch,Sitta europaea,893970
+Common Nighthawk,Chordeiles minor,892444
+Noisy Miner,Manorina melanocephala,891586
+Warbling Vireo,Vireo swainsonii,890350
+Rufous Hummingbird,Selasphorus rufus,890101
+Sardinian Warbler,Curruca melanocephala,889740
+White-tipped Dove,Leptotila verreauxi,883532
+Eurasian Hoopoe,Upupa epops,880846
+Canvasback,Aythya valisineria,877892
+Cetti's Warbler,Cettia cetti,871822
+Coal Tit,Periparus ater,868180
+Red-wattled Lapwing,Vanellus indicus,863461
+Rook,Corvus frugilegus,862416
+Yellow-breasted Chat,Icteria virens,850838
+Golden-fronted Woodpecker,Melanerpes aurifrons,843349
+Common Ground Dove,Columbina passerina,838329
+Band-tailed Pigeon,Patagioenas fasciata,833550
+Sora,Porzana carolina,833235
+Superb Fairywren,Malurus cyaneus,829888
+Indian Pond-Heron,Ardeola grayii,827858
+Pacific Black Duck,Anas superciliosa,815848
+Curve-billed Thrasher,Toxostoma curvirostre,813614
+Vesper Sparrow,Pooecetes gramineus,812715
+Gila Woodpecker,Melanerpes uropygialis,811067
+Evening Grosbeak,Hesperiphona vespertina,809230
+Townsend's Warbler,Setophaga townsendi,809217
+Hooded Warbler,Setophaga citrina,802422
+Scaly-breasted Munia,Lonchura punctulata,801427
+Red-whiskered Bulbul,Pycnonotus jocosus,800168
+Sulphur-crested Cockatoo,Cacatua galerita,796729
+Pacific Wren,Troglodytes pacificus,796697
+Bullock's Oriole,Icterus bullockii,794710
+Common Greenshank,Tringa nebularia,791210
+Galah,Eolophus roseicapilla,790141
+Bobolink,Dolichonyx oryzivorus,789853
+Eurasian Oystercatcher,Haematopus ostralegus,788798
+Saffron Finch,Sicalis flaveola,787150
+Inca Dove,Columbina inca,782417
+Roadside Hawk,Rupornis magnirostris,778684
+Zitting Cisticola,Cisticola juncidis,777112
+Silvereye,Zosterops lateralis,775398
+Silver Gull,Chroicocephalus novaehollandiae,775096
+Red Wattlebird,Anthochaera carunculata,773943
+Common Gull,Larus canus,770143
+Egyptian Goose,Alopochen aegyptiaca,768584
+Prairie Warbler,Setophaga discolor,767363
+Palm Tanager,Thraupis palmarum,758837
+Red Crossbill,Loxia curvirostra,758302
+Western Sandpiper,Calidris mauri,750401
+Monk Parakeet,Myiopsitta monachus,750104
+Eurasian Sparrowhawk,Accipiter nisus,748350
+Acadian Flycatcher,Empidonax virescens,748247
+Blue-and-white Swallow,Pygochelidon cyanoleuca,744989
+Cackling Goose,Branta hutchinsii,744159
+Crested Lark,Galerida cristata,742315
+Gray Fantail,Rhipidura albiscapa,734866
+Brant,Branta bernicla,729083
+Pectoral Sandpiper,Calidris melanotos,727215
+Red Kite,Milvus milvus,725380
+Long-billed Dowitcher,Limnodromus scolopaceus,724898
+Common Snipe,Gallinago gallinago,723769
+Willow Warbler,Phylloscopus trochilus,721810
+Yellow-crowned Night Heron,Nyctanassa violacea,717196
+White-faced Ibis,Plegadis chihi,716680
+Yellow-headed Blackbird,Xanthocephalus xanthocephalus,716154
+Reed Bunting,Emberiza schoeniclus,715230
+Cassin's Kingbird,Tyrannus vociferans,711931
+Greater White-fronted Goose,Anser albifrons,707334
+Light-vented Bulbul,Pycnonotus sinensis,706393
+Wood Stork,Mycteria americana,700932
+Laughing Kookaburra,Dacelo novaeguineae,699136
+Allen's Hummingbird,Selasphorus sasin,697506
+Goldcrest,Regulus regulus,696103
+Purple Sunbird,Cinnyris asiaticus,691909
+Wrentit,Chamaea fasciata,690838
+White Stork,Ciconia ciconia,690462
+Cape May Warbler,Setophaga tigrina,688557
+Asian Green Bee-eater,Merops orientalis,686213
+Common Shelduck,Tadorna tadorna,685770
+Pygmy Nuthatch,Sitta pygmaea,684878
+Eurasian Curlew,Numenius arquata,680094
+Short-billed Dowitcher,Limnodromus griseus,677900
+Red-throated Loon,Gavia stellata,677530
+Swainson's Hawk,Buteo swainsoni,676025
+Eurasian Green Woodpecker,Picus viridis,676014
+Crested Pigeon,Ocyphaps lophotes,673516
+Kelp Gull,Larus dominicanus,672817
+Western Yellow Wagtail,Motacilla flava,668557
+Northern Gannet,Morus bassanus,663897
+Bay-breasted Warbler,Setophaga castanea,663815
+Rufous-tailed Hummingbird,Amazilia tzacatl,663360
+Yellowhammer,Emberiza citrinella,661129
+Magnificent Frigatebird,Fregata magnificens,658559
+Gambel's Quail,Callipepla gambelii,657722
+Little Cormorant,Microcarbo niger,657500
+Sandwich Tern,Thalasseus sandvicensis,656342
+Australian Ibis,Threskiornis molucca,655449
+Scissor-tailed Flycatcher,Tyrannus forficatus,653167
+Common Pochard,Aythya ferina,648463
+White-breasted Waterhen,Amaurornis phoenicurus,647527
+Little Pied Cormorant,Microcarbo melanoleucos,646883
+Ash-throated Flycatcher,Myiarchus cinerascens,645714
+Little Ringed Plover,Thinornis dubius,641731
+Roseate Spoonbill,Platalea ajaja,641701
+White-winged Scoter,Melanitta deglandi,641010
+Hudsonian Whimbrel,Numenius hudsonicus,640958
+Red-necked Grebe,Podiceps grisegena,640907
+Green Sandpiper,Tringa ochropus,638356
+Tundra Swan,Cygnus columbianus,638334
+Pied Currawong,Strepera graculina,635066
+Ruffed Grouse,Bonasa umbellus,628861
+Short-billed Gull,Larus brachyrhynchus,616631
+Varied Thrush,Ixoreus naevius,616452
+Rufous Hornero,Furnarius rufus,608930
+Eurasian Siskin,Spinus spinus,608614
+Dickcissel,Spiza americana,608567
+White-faced Heron,Egretta novaehollandiae,607683
+Short-toed Treecreeper,Certhia brachydactyla,606721
+Plain Prinia,Prinia inornata,604433
+Rusty Blackbird,Euphagus carolinus,599616
+Corn Bunting,Emberiza calandra,599330
+Marbled Godwit,Limosa fedoa,598465
+Hooded Oriole,Icterus cucullatus,598088
+Brahminy Kite,Haliastur indus,596748
+Purple-rumped Sunbird,Leptocoma zeylonica,593349
+Wood Sandpiper,Tringa glareola,587862
+Rough-legged Hawk,Buteo lagopus,583958
+American Oystercatcher,Haematopus palliatus,582232
+Australasian Swamphen,Porphyrio melanotus,577860
+Least Tern,Sternula antillarum,577218
+Virginia Rail,Rallus limicola,576243
+Prothonotary Warbler,Protonotaria citrea,575834
+Woodhouse's Scrub-Jay,Aphelocoma woodhouseii,575248
+Broad-tailed Hummingbird,Selasphorus platycercus,574703
+Indian Peafowl,Pavo cristatus,571912
+Lazuli Bunting,Passerina amoena,568737
+Muscovy Duck,Cairina moschata,564744
+Gray Butcherbird,Cracticus torquatus,560457
+Louisiana Waterthrush,Parkesia motacilla,560346
+Stock Dove,Columba oenas,558752
+Snow Bunting,Plectrophenax nivalis,557952
+Australian Raven,Corvus coronoides,557765
+Maned Duck,Chenonetta jubata,556903
+Common Ringed Plover,Charadrius hiaticula,553839
+Ashy Prinia,Prinia socialis,552807
+Black-crested Titmouse,Baeolophus atricristatus,552708
+Fieldfare,Turdus pilaris,550153
+Alder Flycatcher,Empidonax alnorum,549755
+Hutton's Vireo,Vireo huttoni,547068
+Squirrel Cuckoo,Piaya cayana,546611
+Purple Heron,Ardea purpurea,544845
+Boat-billed Flycatcher,Megarynchus pitangua,538475
+Phainopepla,Phainopepla nitens,537964
+Franklin's Gull,Leucophaeus pipixcan,537579
+Pelagic Cormorant,Urile pelagicus,537354
+Coppersmith Barbet,Psilopogon haemacephalus,536493
+Picazuro Pigeon,Patagioenas picazuro,535813
+Smooth-billed Ani,Crotophaga ani,535437
+Clay-colored Sparrow,Spizella pallida,534338
+Shiny Cowbird,Molothrus bonariensis,534300
+Greater Whitethroat,Curruca communis,534125
+Rufous Treepie,Dendrocitta vagabunda,531132
+Redwing,Turdus iliacus,531066
+Swinhoe's White-eye,Zosterops simplex,527080
+Mistle Thrush,Turdus viscivorus,525800
+Mottled Duck,Anas fulvigula,523515
+Black Skimmer,Rynchops niger,519345
+Abert's Towhee,Melozone aberti,517650
+Common Tody-Flycatcher,Todirostrum cinereum,513615
+Canada Warbler,Cardellina canadensis,512311
+Melodious Blackbird,Dives dives,507861
+Painted Bunting,Passerina ciris,507502
+Black-faced Cuckooshrike,Coracina novaehollandiae,504895

@@ -1,114 +1,245 @@
 commonName,scientificName,numberOfOccurrences
-Little Heron,Butorides atricapilla,241003
-Lava Heron,Butorides sundevalli,13937
-Malagasy Sacred Ibis,Threskiornis bernieri,490
-Shoebill,Balaeniceps rex,2654
-White-eared Night Heron,Oroanassa magnifica,185
-Australian Pelican,Pelecanus conspicillatus,389009
-Wattled Ibis,Bostrychia carunculata,4450
-Japanese Night Heron,Gorsachius goisagi,488
-Western Reef-Heron,Egretta gularis,78968
-Bare-faced Ibis,Phimosus infuscatus,242257
-Pacific Heron,Ardea pacifica,109056
-Glossy Ibis,Plegadis falcinellus,1112466
-American White Pelican,Pelecanus erythrorhynchos,1861530
-Forest Bittern,Zonerodius heliosylus,137
-White-bellied Heron,Ardea insignis,745
-Brown Pelican,Pelecanus occidentalis,2356521
-Olive Ibis,Bostrychia olivacea,704
-Black-headed Ibis,Threskiornis melanocephalus,262255
-Boat-billed Heron,Cochlearius cochlearius,54518
-White-faced Ibis,Plegadis chihi,716680
-Royal Spoonbill,Platalea regia,213160
-Stripe-backed Bittern,Botaurus involucris,5179
-White-backed Night Heron,Calherodius leuconotus,3032
-Medium Egret,Ardea intermedia,465164
-Black-backed Bittern,Botaurus dubius,2676
-Eurasian Spoonbill,Platalea leucorodia,383237
-Andean Ibis,Theristicus branickii,5967
-Snowy Egret,Egretta thula,4031169
-Gray Heron,Ardea cinerea,3120656
-Great-billed Heron,Ardea sumatrana,8961
-Malayan Night Heron,Gorsachius melanolophus,69732
-Spot-billed Pelican,Pelecanus philippensis,74443
-Spot-breasted Ibis,Bostrychia rara,607
-Eastern Cattle-Egret,Ardea coromanda,1215296
-Least Bittern,Botaurus exilis,229616
-Pinnated Bittern,Botaurus pinnatus,7789
-Capped Heron,Pilherodius pileatus,37604
-Tricolored Heron,Egretta tricolor,1389996
-Australasian Bittern,Botaurus poiciloptilus,5977
-Whistling Heron,Syrigma sibilatrix,109508
-Javan Pond-Heron,Ardeola speciosa,35926
-White-shouldered Ibis,Pseudibis davisoni,1108
-Eurasian Bittern,Botaurus stellaris,82533
-Sharp-tailed Ibis,Cercibis oxycerca,4342
-White-crested Tiger-Heron,Tigriornis leucolopha,415
-Black-faced Spoonbill,Platalea minor,55810
-Western Cattle-Egret,Ardea ibis,2488513
-Black Bittern,Botaurus flavicollis,34775
-Great White Pelican,Pelecanus onocrotalus,79411
-Peruvian Pelican,Pelecanus thagus,62808
-Roseate Spoonbill,Platalea ajaja,641701
-Black Heron,Egretta ardesiaca,18433
-Malagasy Pond-Heron,Ardeola idae,2680
-Red-naped Ibis,Pseudibis papillosa,143430
-Cinnamon Bittern,Botaurus cinnamomeus,65032
-Pink-backed Pelican,Pelecanus rufescens,24543
-Reddish Egret,Egretta rufescens,315167
-African Sacred Ibis,Threskiornis aethiopicus,166880
-White-faced Heron,Egretta novaehollandiae,607683
-Sao Tome Ibis,Bostrychia bocagei,143
-Fasciated Tiger-Heron,Tigrisoma fasciatum,20082
-Australian Ibis,Threskiornis molucca,655449
-Black-faced Ibis,Theristicus melanopis,111548
-Yellow-billed Egret,Ardea brachyrhyncha,33428
-Buff-necked Ibis,Theristicus caudatus,119184
-Chinese Pond-Heron,Ardeola bacchus,146554
-White Ibis,Eudocimus albus,2032658
-Striated Heron,Butorides striata,197164
-Giant Ibis,Pseudibis gigantea,893
-Purple Heron,Ardea purpurea,544845
-Puna Ibis,Plegadis ridgwayi,30603
-Nankeen Night Heron,Nycticorax caledonicus,75096
-Squacco Heron,Ardeola ralloides,172428
-Rufescent Tiger-Heron,Tigrisoma lineatum,97559
-Black-headed Heron,Ardea melanocephala,99337
-Crested Ibis,Nipponia nippon,1443
-Hadada Ibis,Bostrychia hagedash,221086
-Indian Pond-Heron,Ardeola grayii,827858
-Cocoi Heron,Ardea cocoi,213844
-Black-crowned Night Heron,Nycticorax nycticorax,2513775
-Dalmatian Pelican,Pelecanus crispus,35909
-Great Blue Heron,Ardea herodias,12730753
-Bare-throated Tiger-Heron,Tigrisoma mexicanum,105920
-Dwarf Bittern,Botaurus sturmii,3373
+Sombre Greenbul,Andropadus importunus,49158
+Green-crowned Brilliant,Heliodoxa jacula,71986
+Rufous-naped Greenlet,Pachysylvia semibrunnea,16752
+Uluguru Mountain Greenbul,Arizelocichla neumanni,77
+Green-tailed Sunbird,Aethopyga nipalensis,32872
+Green-crowned Warbler,Phylloscopus burkii,2788
+Sri Lanka Green-Pigeon,Treron pompadora,11045
+Pale-olive Greenbul,Phyllastrephus fulviventris,192
+Xavier's Greenbul,Phyllastrephus xavieri,1319
+Yellow-green Tyrannulet,Phylloscartes flavovirens,1245
+Lesser Green Leafbird,Chloropsis cyanopogon,11669
+Green Sandpiper,Tringa ochropus,638356
+Spotted Greenbul,Ixonotus guttatus,3380
+Green Figbird,Sphecotheres viridis,944
+Green Woodhoopoe,Phoeniculus purpureus,60076
+Buff-cheeked Greenlet,Pachysylvia muscicapina,4319
+Sjöstedt's Greenbul,Baeopogon clamans,286
+Cameroon Olive-Greenbul,Phyllastrephus poensis,201
+Green-cheeked Parakeet,Pyrrhura molinae,8289
+Green-billed Malkoha,Phaenicophaeus tristis,54909
+Little Green Sunbird,Anthreptes seimundi,3831
+Nordmann's Greenshank,Tringa guttifer,6976
+Yellow-streaked Greenbul,Phyllastrephus flavostriatus,4988
+Ashy-headed Greenlet,Hylophilus pectoralis,7512
+Simple Greenbul,Chlorocichla simplex,4085
+Olive-headed Greenbul,Arizelocichla striifacies,1810
+Angola Greenbul,Phyllastrephus viridiceps,24
+Brown-headed Greenlet,Hylophilus brunneiceps,605
+Green-and-white Hummingbird,Elliotomyia viridicauda,7338
+Green-capped Tanager,Stilpnia meyerdeschauenseei,125
+Yellow-bearded Greenbul,Criniger olivaceus,780
+Green Broadbill,Calyptomena viridis,6271
+Evergreen-forest Warbler,Bradypterus lopezi,2514
+Green Iora,Aegithina viridissima,10638
+Green-tailed Bristlebill,Bleda eximius,555
+Red-and-green Macaw,Ara chloropterus,37572
+Green-tailed Warbler,Microligea palustris,2335
+Green-fronted Hummingbird,Ramosomyia viridifrons,1693
+Gray-green Scrubwren,Aethomyias arfakianus,409
+Common Greenshank,Tringa nebularia,791210
+Green Barbet,Cryptolybia olivacea,2886
+Green Parakeet,Psittacara holochlorus,30974
+Iberian Green Woodpecker,Picus sharpei,260771
+Green Mango,Anthracothorax viridis,7870
+Green-billed Coucal,Centropus chlororhynchos,2371
+Golden Greenbul,Calyptocichla serinus,1538
+Tiny Greenbul,Phyllastrephus debilis,1109
+Buru Green-Pigeon,Treron aromaticus,56
+Black-throated Green Warbler,Setophaga virens,1884152
+Metallic-green Tanager,Tangara labradorides,27825
+Cuban Green Woodpecker,Xiphidiopicus percussus,11133
+Greenish Tyrannulet,Phyllomyias virescens,4553
+Red-tailed Greenbul,Criniger calurus,5567
+Green-backed Trogon,Trogon viridis,70485
+White-bearded Greenbul,Criniger ndussumensis,330
+Green-naped Tanager,Tangara fucosa,196
+Little Green-Pigeon,Treron olax,6978
+Thick-billed Green-Pigeon,Treron curvirostra,22954
+Green-backed Kingfisher,Actenoides monachus,1603
+Green-winged Pytilia,Pytilia melba,27870
+Orange-breasted Green-Pigeon,Treron bicinctus,14219
+Baumann's Greenbul,Phyllastrephus baumanni,110
+Green-backed Flycatcher,Ficedula elisae,2680
+Green-backed White-eye,Zosterops xanthochroa,1908
+Kikuyu Mountain Greenbul,Arizelocichla kikuyuensis,4648
+Gray-chested Greenlet,Hylophilus semicinereus,6261
+Pale-throated Greenbul,Atimastillas flavigula,8182
+Flores Green-Pigeon,Treron floris,266
+Wedge-tailed Green-Pigeon,Treron sphenurus,16273
+Green-backed Honeyeater,Glycichaera fallax,1335
+Green-headed Oriole,Oriolus chlorocephalus,974
+Green Oriole,Oriolus flavocinctus,58162
+Green-backed Firecrown,Sephanoides sephaniodes,119976
+Gray-olive Greenbul,Phyllastrephus cerviniventris,2059
+Lesser Greenlet,Pachysylvia decurtata,202856
+Indochinese Green-Magpie,Cissa hypoleuca,753
+Green-backed Woodpecker,Campethera maculosa,3136
+Green-throated Mango,Anthracothorax viridigula,2027
+Toro Olive-Greenbul,Phyllastrephus hypochloris,2890
+Ansorge's Greenbul,Eurillas ansorgei,2993
+Whistling Green-Pigeon,Treron formosae,5632
+Green-tailed Trainbearer,Lesbia nuna,19262
+Green Imperial-Pigeon,Ducula aenea,78721
+Green-backed Sparrow,Arremonops chloronotus,37217
+Green-fronted Hanging-Parrot,Loriculus tener,67
+Green Shrike-Babbler,Pteruthius xanthochlorus,4756
+Gray-headed Greenbul,Phyllastrephus poliocephalus,147
+Green White-eye,Zosterops stuhlmanni,12674
+Yellow-vented Green-Pigeon,Treron seimundi,780
+Swamp Greenbul,Thescelocichla leucopleura,4284
+Yellow-green Tanager,Bangsia flavovirens,518
+Green Kingfisher,Chloroceryle americana,254678
+Green Aracari,Pteroglossus viridis,4116
+Yellow-bellied Greenbul,Chlorocichla flaviventris,28909
+Green-headed Tanager,Tangara seledon,51816
+Prigogine's Greenbul,Chlorocichla prigoginei,2
+Green-bellied Hummingbird,Saucerottia viridigaster,3941
+Green Shrike-Vireo,Vireolanius pulchellus,29710
+Green Cochoa,Cochoa viridis,1885
+White-bellied Green-Pigeon,Treron sieboldii,22996
+Green Inca,Coeligena conradii,733
+Green Warbler-Finch,Certhidea olivacea,3046
+African Green-Pigeon,Treron calvus,47393
+White-throated Greenbul,Phyllastrephus albigularis,2479
+Yellow-necked Greenbul,Chlorocichla falkensteini,384
+Green-winged Teal,Anas crecca,4514864
+Cabanis's Greenbul,Phyllastrephus cabanisi,6100
+Green Pheasant,Phasianus versicolor,12204
+Green Jery,Neomixis viridis,1922
+Slender-billed Greenbul,Stelgidillas gracilirostris,11554
+Icterine Greenbul,Phyllastrephus icterinus,3165
+Western Mountain Greenbul,Arizelocichla tephrolaema,611
+Green Warbler,Phylloscopus nitidus,71847
+Sao Tome Green-Pigeon,Treron sanctithomae,401
+African Green Bee-eater,Merops viridissimus,4995
+Green-and-rufous Kingfisher,Chloroceryle inda,16070
+Green Manakin,Cryptopipo holochlora,1259
+Green Hylia,Hylia prasina,12993
+Green-backed Twinspot,Mandingoa nitidula,3294
+Green Pygmy-Goose,Nettapus pulchellus,23446
+Green Catbird,Ailuroedus crassirostris,36593
+Green-fronted Lancebill,Doryfera ludovicae,18822
+Stripe-cheeked Greenbul,Arizelocichla milanjensis,961
+Green-breasted Pitta,Pitta reichenowi,612
+Olive-green Tyrannulet,Phylloscartes virescens,425
+Green-backed Robin,Pachycephalopsis hattamensis,502
+Shining-green Hummingbird,Chrysuronia goudoti,11220
+Philippine Green-Pigeon,Treron axillaris,2016
+Green-backed Eremomela,Eremomela canescens,630
+Green-backed Camaroptera,Camaroptera brachyura,113140
+Green Indigobird,Vidua codringtoni,172
+Large Green-Pigeon,Treron capellei,2429
+Violet-green Swallow,Tachycineta thalassina,1622385
+Green-striped Brushfinch,Arremon virenticeps,4512
+Joyful Greenbul,Chlorocichla laetissima,2190
+Green-tailed Towhee,Pipilo chlorurus,349484
+Yellow-gorgeted Greenbul,Atimastillas flavicollis,2344
+Yellow-green Vireo,Vireo flavoviridis,107925
+Green-throated Tanager,Stilpnia argyrofenges,502
+Usambara Greenbul,Phyllastrephus albigula,209
+Greenish Elaenia,Myiopagis viridicata,62667
+Green Junglefowl,Gallus varius,4826
+Green Jay,Cyanocorax yncas,351709
+Honeyguide Greenbul,Baeopogon indicator,5840
+Green-backed Gerygone,Gerygone chloronota,8226
+Green-tailed Emerald,Chlorostilbon alice,1069
+Shelley's Greenbul,Arizelocichla masukuensis,2582
+Olive-green Camaroptera,Camaroptera chloronota,5330
+Green-headed Hillstar,Oreotrochilus stolzmanni,637
+Ashy-headed Green-Pigeon,Treron phayrei,3563
+Cameroon Mountain Greenbul,Arizelocichla montana,210
+Green Oropendola,Psarocolius viridis,11044
+Western Bearded-Greenbul,Criniger barbatus,2028
+Dusky-capped Greenlet,Pachysylvia hypoxantha,10065
+Greenish Puffleg,Haplophaedia aureliae,15944
+Madagascar Green-Pigeon,Treron australis,2133
+Green-tailed Goldenthroat,Polytmus theresiae,3452
+Yellow-green Brushfinch,Atlapetes luteoviridis,93
+Green-backed Becard,Pachyramphus viridis,13004
+Green-throated Sunbird,Chalcomitra rubescens,3382
+Common Green-Magpie,Cissa chinensis,18257
+Green Tinkerbird,Pogoniulus simplex,829
+Grass-green Tanager,Chlorornis riefferii,20587
+Green-faced Parrotfinch,Erythrura viridifacies,76
+Arabian Green Bee-eater,Merops cyanophrys,54351
+Black-headed Greenfinch,Chloris ambigua,3159
+Oriental Greenfinch,Chloris sinica,121893
+Green-and-black Fruiteater,Pipreola riefferii,30845
+Green-backed Tit,Parus monticolus,109163
+Little Greenbul,Eurillas virens,20775
+Green-breasted Mountain-gem,Lampornis sybillae,2628
+Cinnamon-headed Green-Pigeon,Treron fulvicollis,1047
+Yellow-footed Green-Pigeon,Treron phoenicopterus,138769
+Green Peafowl,Pavo muticus,4362
+Olivaceous Greenlet,Hylophilus olivaceus,5358
+Black-browed Mountain Greenbul,Arizelocichla fusciceps,370
+Timor Green-Pigeon,Treron psittaceus,92
+Green-tailed Jacamar,Galbula galbula,5797
+Green Longtail,Urolais epichlorus,389
+Green-winged Saltator,Saltator similis,79876
+Pemba Green-Pigeon,Treron pembaensis,191
+Olive-green Tanager,Orthogonys chloricterus,10111
+Vietnamese Greenfinch,Chloris monguilloti,1672
+Golden-fronted Greenlet,Pachysylvia aurantiifrons,25132
+Greenish Yellow-Finch,Sicalis olivascens,12418
+Green-backed Honeybird,Prodotiscus zambesiae,2276
+Green Rosella,Platycercus caledonicus,36082
+Gray-green Fruit-Dove,Ptilinopus purpuratus,695
+Yellow-whiskered Greenbul,Eurillas latirostris,17507
+Green Malkoha,Ceuthmochares australis,3787
+Fischer's Greenbul,Phyllastrephus fischeri,954
+Green Crombec,Sylvietta virens,9075
+Green Honeycreeper,Chlorophanes spiza,196113
+Green-breasted Bushshrike,Malaconotus gladiator,90
 Green Ibis,Mesembrinibis cayennensis,109580
-Little Bittern,Botaurus minutus,86185
+Bronze-green Euphonia,Euphonia mesochrysa,8358
+Gray-eyed Greenlet,Hylophilus amaurocephalus,8308
+Green Hermit,Phaethornis guy,110307
+Glistening-green Tanager,Chlorochrysa phoenicotis,14411
 Green Heron,Butorides virescens,2986578
-Little Egret,Egretta garzetta,2613056
-Schrenck's Bittern,Botaurus eurhythmus,1799
-Chinese Egret,Egretta eulophotes,15912
-Pacific Reef-Heron,Egretta sacra,102623
-Hamerkop,Scopus umbretta,98897
-Slaty Egret,Egretta vinaceigula,2764
-Goliath Heron,Ardea goliath,31932
-Straw-necked Ibis,Threskiornis spinicollis,279525
-African Spoonbill,Platalea alba,44688
-Rufous-bellied Heron,Ardeola rufiventris,6180
-Yellow-crowned Night Heron,Nyctanassa violacea,717196
-Southern Bald Ibis,Geronticus calvus,5314
-Humblot's Heron,Ardea humbloti,1407
-Scarlet Ibis,Eudocimus ruber,25419
-Northern Bald Ibis,Geronticus eremita,7161
-Madagascar Ibis,Lophotibis cristata,1343
-Zigzag Heron,Zebrilus undulatus,2345
-Yellow-billed Spoonbill,Platalea flavipes,77071
-Great Egret,Ardea alba,9389339
-Plumed Egret,Ardea plumifera,123264
-American Bittern,Botaurus lentiginosus,401100
-Agami Heron,Agamia agami,9926
-Yellow Bittern,Botaurus sinensis,115426
-Pied Heron,Egretta picata,15524
-Plumbeous Ibis,Theristicus caerulescens,25077
-Little Blue Heron,Egretta caerulea,1947114
+Yellow-throated Mountain Greenbul,Arizelocichla chlorigula,202
+Green-breasted Mango,Anthracothorax prevostii,66488
+Bruce's Green-Pigeon,Treron waalia,5993
+Tawny-crowned Greenlet,Tunchiornis ochraceiceps,26831
+Green-throated Carib,Eulampis holosericeus,25094
+Gray-fronted Green-Pigeon,Treron affinis,25845
+Green-eared Barbet,Psilopogon faiostrictus,12592
+Asian Green Bee-eater,Merops orientalis,686213
+Green-bearded Helmetcrest,Oxypogon guerinii,1968
+Sumba Green-Pigeon,Treron teysmannii,216
+Dusky-green Oropendola,Psarocolius atrovirens,10896
+Green-and-gold Tanager,Tangara schrankii,19696
+Green-throated Euphonia,Euphonia chalybea,4341
+Green-backed Tailorbird,Orthotomus chloronotus,1284
+Green-barred Woodpecker,Colaptes melanochloros,171391
+Plain Greenbul,Eurillas curvirostris,5265
+Black-headed Mountain Greenbul,Arizelocichla nigriceps,1380
+Comoro Green-Pigeon,Treron griveaudi,41
+Eurasian Green Woodpecker,Picus viridis,676014
+Green-crowned Plovercrest,Stephanoxis lalandi,3688
+Gray-green Bushshrike,Chlorophoneus bocagei,3849
+Greenish Warbler,Phylloscopus trochiloides,173315
+Gray Greenbul,Eurillas gracilis,3770
+Andaman Green-Pigeon,Treron chloropterus,3756
+European Greenfinch,Chloris chloris,2051433
+Green-rumped Parrotlet,Forpus passerinus,39530
+Pink-necked Green-Pigeon,Treron vernans,87534
+Golden-green Woodpecker,Piculus chrysochloros,11179
+Pin-tailed Green-Pigeon,Treron apicauda,8143
+Lemon-chested Greenlet,Hylophilus thoracicus,8315
+Rufous-crowned Greenlet,Hylophilus poicilotis,20241
+Green Thorntail,Discosura conversii,36558
+Green-backed Whistler,Pachycephala albiventris,795
+Green-backed Hillstar,Urochroa leucura,7423
+Eastern Bearded-Greenbul,Criniger chloronotus,544
+Green-throated Mountain-gem,Lampornis viridipallens,13999
+Yellow-green Grosbeak,Caryothraustes canadensis,6863
+Yellow-breasted Greenfinch,Chloris spinoides,15270
+Greenish Schiffornis,Schiffornis virescens,28493
+Gray-cheeked Green-Pigeon,Treron griseicauda,5139
+Scrub Greenlet,Hylophilus flavipes,48402
+Green-headed Sunbird,Cyanomitra verticalis,13853
+Sumatran Green-Pigeon,Treron oxyurus,495
+Green-capped Eremomela,Eremomela scotops,4001
