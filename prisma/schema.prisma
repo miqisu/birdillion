@@ -20,7 +20,9 @@ model Bird {
 
 model Question {
   questionID     String   @id @default(cuid())
+  questionKey    String @unique
   questionString String
+  isActive       Boolean @default(true)
 
   answers       Answer[]
   gameQuestions GameQuestion[]

@@ -91,8 +91,8 @@ def generate_questions():
             reader = csv.DictReader(file)
             existing_questions = list(reader)
 
-    existing_question_strings = {
-        question["questionString"].casefold()
+    existing_question_keys = {
+        question["questionKey"].casefold()
         for question in existing_questions
     }
 
@@ -111,10 +111,11 @@ def generate_questions():
         if not keyword:
             continue
 
+        question_key = f"keyword_{keyword.casefold()}"
         question = f'Name a bird with "{keyword}" in its name'
 
         # Skip questions that already exist
-        if question.casefold() in existing_question_strings:
+        if question_key in existing_question_keys:
             duplicate_keywords.append(keyword)
             continue
 
@@ -151,10 +152,11 @@ def generate_questions():
 
         # Register the new question
         new_questions.append({
-            "questionString": question
+            "questionKey": question_key,
+            "questionString": question,
         })
 
-        existing_question_strings.add(question.casefold())
+        existing_question_keys.add(question_key)
 
         total_answers += len(matching_birds)
 
@@ -177,7 +179,7 @@ def generate_questions():
         ) as file:
             writer = csv.DictWriter(
                 file,
-                fieldnames=["questionString"],
+                fieldnames=["questionKey", "questionString"],
             )
 
             if write_header:

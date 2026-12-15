@@ -23,9 +23,10 @@ function shuffle<T>(array: T[]): T[] {
 
 export async function POST() {
     try {
-        // Retrieve questions that have at least one accepted answer
+        // Retrieve active questions that have at least one accepted answer
         const availableQuestions = await prisma.question.findMany({
             where: {
+                isActive: true,
                 answers: {
                     some: {},
                 },

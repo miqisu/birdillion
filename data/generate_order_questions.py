@@ -108,6 +108,9 @@ def generate_questions():
         # Keep question numbering consecutive
         index = len(questions) + 1
 
+        # Generate a permanent question identifier
+        question_key = f"order_{order.casefold()}"
+
         # Retrieve the descriptor
         description = order_descriptions.get(order.casefold())
 
@@ -120,6 +123,7 @@ def generate_questions():
             missing_descriptions.append(order)
 
         questions.append({
+            "questionKey": question_key,
             "questionString": question
         })
 
@@ -154,7 +158,7 @@ def generate_questions():
     ) as file:
         writer = csv.DictWriter(
             file,
-            fieldnames=["questionString"],
+            fieldnames=["questionKey", "questionString"],
         )
 
         writer.writeheader()

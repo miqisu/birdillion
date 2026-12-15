@@ -79,13 +79,15 @@ def generate_questions():
             reader = csv.DictReader(file)
             existing_questions = list(reader)
 
-    existing_question_strings = {
-        question["questionString"].casefold()
+    existing_question_keys = {
+        question["questionKey"].casefold()
         for question in existing_questions
     }
 
+    question_key = f"hyphen_min_{MIN_HYPHENS}"
+
     # Prevent duplicate questions
-    if QUESTION.casefold() in existing_question_strings:
+    if question_key in existing_question_keys:
         print("Question already exists. Skipping.")
         return
 
@@ -121,14 +123,15 @@ def generate_questions():
     ) as file:
         writer = csv.DictWriter(
             file,
-            fieldnames=["questionString"],
+            fieldnames=["questionKey", "questionString"],
         )
 
         if write_header:
             writer.writeheader()
 
         writer.writerow({
-            "questionString": QUESTION
+            "questionKey": question_key,
+            "questionString": QUESTION,
         })
 
     # Print summary
