@@ -2,8 +2,9 @@
 // Get 7 random questions, make GameSession and GameQuestion
 // Send first question to frontend
 
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { isAdminEnabled } from "@/lib/admin";
 
 const QUESTIONS_PER_GAME = 7;
 const TIME_LIMIT_SECONDS = 25;
@@ -21,8 +22,59 @@ function shuffle<T>(array: T[]): T[] {
     return shuffled;
 }
 
-export async function POST() {
+export async function POST(request: NextRequest) {
     try {
+        let testQuestionID: string | undefined;
+
+        // Normal games do not need a request body
+        const rawBody = await request.text();
+
+        if (rawBody.trim()) {
+            let body;
+
+            try {
+                body = JSON.parse(rawBody);
+            } catch {
+                return NextResponse.json(
+                    { error: "Invalid JSON body." },
+                    { status: 400 }
+                );
+            }
+
+            if (
+                !body ||
+                typeof body !== "object" ||
+                Array.isArray(body)
+            ) {
+                return NextResponse.json(
+                    { error: "Invalid request body." },
+                    { status: 400 }
+                );
+            }
+
+            if (body.testQuestionID !== undefined) {
+                // Test games are only available locally
+                if (!isAdminEnabled()) {
+                    return NextResponse.json(
+                        { error: "Test games are not available." },
+                        { status: 403 }
+                    );
+                }
+
+                if (
+                    typeof body.testQuestionID !== "string" ||
+                    !body.testQuestionID.trim()
+                ) {
+                    return NextResponse.json(
+                        { error: "Invalid testQuestionID." },
+                        { status: 400 }
+                    );
+                }
+
+                testQuestionID = body.testQuestionID.trim();
+            }
+        }
+        
         // Retrieve active questions that have at least one accepted answer
         const availableQuestions = await prisma.question.findMany({
             where: {
@@ -44,9 +96,42 @@ export async function POST() {
             );
         }
 
-        // Select 7 unique random questions
-        const selectedQuestions = shuffle(availableQuestions)
-            .slice(0, QUESTIONS_PER_GAME);
+        // Select 7 unique random questions, or test question
+        let selectedQuestions: typeof availableQuestions;
+
+        if (testQuestionID) {
+            // Find the requested test question
+            const testQuestion = availableQuestions.find(
+                (question) =>
+                    question.questionID === testQuestionID
+            );
+
+            if (!testQuestion) {
+                return NextResponse.json(
+                    { error: "Test question is not available." },
+                    { status: 404 }
+                );
+            }
+
+            // Exclude the test question from the random selection
+            const remainingQuestions = availableQuestions.filter(
+                (question) =>
+                    question.questionID !== testQuestionID
+            );
+
+            // Selected question first, followed by six random questions
+            selectedQuestions = [
+                testQuestion,
+                ...shuffle(remainingQuestions).slice(
+                    0,
+                    QUESTIONS_PER_GAME - 1
+                ),
+            ];
+        } else {
+            // Normal game: select seven unique random questions
+            selectedQuestions = shuffle(availableQuestions)
+                .slice(0, QUESTIONS_PER_GAME);
+        }
 
         // Start the first question's timer
         const now = new Date();
